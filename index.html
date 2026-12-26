@@ -403,6 +403,208 @@
     .foot-brand { grid-column: 1 / -1; }
   }
 
+  /* ---------- mobile menu (hidden on desktop) ---------- */
+  .burger { display: none; }
+  .mobile-menu { display: none; }
+  section[id], .menu-head[id] { scroll-margin-top: 76px; }
+  html, body { overflow-x: clip; }
+
+  /* ================= MOBILE-FIRST POLISH (≤768px) ================= */
+  @media (max-width: 768px) {
+    body { font-size: 16px; }
+    header {
+      padding: max(.85rem, env(safe-area-inset-top, 0px)) 1rem .7rem;
+      gap: .6rem;
+    }
+    header.scrolled { padding-top: max(.6rem, env(safe-area-inset-top, 0px)); padding-bottom: .6rem; }
+    header.menu-open { background: rgba(253,252,248,.94); backdrop-filter: blur(14px); color: #20180f; }
+    header.menu-open .btn-menu { background: #22350f; color: #f4f7e8; }
+    .logo { font-size: 1rem; min-height: 44px; justify-content: center; }
+    nav.main { gap: .55rem; margin-left: auto; }
+    nav.main a { display: none; }
+    .btn-menu { min-height: 44px; padding: .6rem 1.05rem; font-size: .85rem; white-space: nowrap; }
+    .burger {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      width: 44px; height: 44px; min-height: 44px;
+      border-radius: 50%; border: 1.5px solid currentColor; flex: 0 0 auto;
+      transition: transform .25s, background .3s;
+    }
+    .burger:active { transform: scale(.94); }
+    .burger span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px;
+      transition: transform .3s, opacity .3s; }
+    .burger span + span { margin-top: 0; }
+    header.menu-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    header.menu-open .burger span:nth-child(2) { opacity: 0; }
+    header.menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; flex-direction: column; justify-content: center; gap: .2rem;
+      position: fixed; inset: 0; z-index: 55; padding: 5.5rem 1.6rem 2rem;
+      background: radial-gradient(90% 70% at 85% 0%, #eef4d2 0%, rgba(253,252,248,.97) 60%);
+      backdrop-filter: blur(16px); color: #20180f;
+    }
+    .mobile-menu.open { display: flex; animation: menuIn .35s cubic-bezier(.2,.9,.25,1) both; }
+    @keyframes menuIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+    .mobile-menu a {
+      font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900;
+      font-size: clamp(2rem, 9vw, 2.7rem); line-height: 1.18; letter-spacing: -.01em;
+      padding: .45rem 0; min-height: 52px; display: flex; align-items: baseline; gap: .8rem;
+    }
+    .mobile-menu a small { font-family: "Archivo", sans-serif; font-weight: 700; font-size: .8rem; color: #6b9a34; }
+    .mobile-menu a:active { color: #6b9a34; }
+    .mobile-menu .mm-tag { margin-top: 1.6rem; font-weight: 600; opacity: .65; font-size: .95rem; }
+
+    /* hero: one phone screen, glass is the star */
+    .hero {
+      height: auto; min-height: 100svh; min-height: 100dvh;
+      display: flex; flex-direction: column;
+      padding: calc(4.15rem + env(safe-area-inset-top, 0px)) 1rem max(.8rem, env(safe-area-inset-bottom, 0px));
+    }
+    .giant-word { top: calc(3.9rem + env(safe-area-inset-top, 0px)); }
+    .glass-wrap {
+      position: relative; left: auto; top: auto; transform: none; order: 1;
+      height: clamp(236px, 31.5dvh, 350px); margin: .25rem auto 0;
+    }
+    .glass-ring { display: block; width: 150%; }
+    .orb { display: block; scale: .58; }
+    .orb:nth-child(1) { left: 5% !important; top: 19% !important; }
+    .orb:nth-child(2) { left: 85% !important; top: 16% !important; }
+    .orb:nth-child(3), .orb:nth-child(4), .orb:nth-child(5) { display: none; }
+    .drink-info { position: relative; left: auto; bottom: auto; order: 2; max-width: none; margin-top: .4rem; }
+    .collection { font-size: .88rem; margin-bottom: .35rem; }
+    .drink-name { font-size: clamp(1.95rem, 8.6vw, 2.4rem); }
+    .drink-name br { display: none; }
+    .tagline { margin-top: .55rem; font-size: .8rem; }
+    .drink-desc {
+      margin-top: .45rem; font-size: .96rem; line-height: 1.5; max-width: none;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .tags { margin-top: .7rem; gap: .4rem; }
+    .tags span { padding: .36rem .78rem; font-size: .82rem; }
+    .btn-drink {
+      display: block; width: 100%; min-height: 52px; margin-top: .85rem;
+      padding: .85rem 1.6rem; font-size: 1rem; text-align: center;
+    }
+    .btn-drink:active, .btn-menu:active { transform: scale(.98); }
+
+    /* thumbnail strip: all 8 reachable, active clear */
+    .rail {
+      position: relative; right: auto; top: auto; transform: none; order: 3;
+      flex-direction: row; justify-content: flex-start; gap: .35rem;
+      margin: .8rem auto 0; padding: .35rem .5rem; width: fit-content; max-width: 100%;
+      overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+    }
+    .rail::-webkit-scrollbar { display: none; }
+    .rail button { width: 44px; height: 50px; min-height: 50px; flex: 0 0 auto; scroll-snap-align: center; }
+    .rail button img { height: 40px; }
+    .rail button.active { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+    /* controls pinned at the bottom of the hero */
+    .controls {
+      position: relative; right: auto; bottom: auto; order: 4; margin-top: auto; padding-top: .65rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      text-align: left; gap: .45rem .5rem; width: 100%;
+    }
+    .progress { display: block; order: -2; flex: 1 1 100%; width: 100%; margin: 0; }
+    .toggle { padding: 3px; flex: 0 0 auto; }
+    .toggle button { padding: .55rem .85rem; font-size: .86rem; min-height: 44px; }
+    .counter { margin-top: 0; font-size: 1.55rem; flex: 0 0 auto; }
+    .arrows { margin-top: 0; gap: .5rem; flex: 0 0 auto; }
+    .arrows button { width: 50px; height: 50px; min-height: 50px; }
+    .hint {
+      display: block;
+      order: -1; flex: 1 1 100%; margin-top: 0; text-align: center;
+      font-size: .8rem; font-weight: 600; opacity: .65;
+      animation: hintNudge 1.8s ease-in-out infinite;
+      transition: opacity .4s, visibility .4s;
+    }
+    .hero.has-swiped .hint { opacity: 0; visibility: hidden; animation: none; }
+    @keyframes hintNudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+
+    /* sections: single column, generous, thumb-friendly */
+    .menu { padding: 3rem 1rem 1rem; }
+    .pour-word { font-size: clamp(3.4rem, 17.5vw, 6rem); }
+    .menu-head { margin-top: 2.6rem; gap: .4rem 1rem; }
+    .menu-head h2 { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+    .menu-head p { font-size: .96rem; }
+    .cards { grid-template-columns: 1fr; gap: 1.1rem; margin-top: 1.3rem; }
+    .card { padding: 1.3rem 1.25rem 1.4rem; border-radius: 28px; }
+    .card .card-img { height: 300px; }
+    .card .card-img img { height: 300px; }
+    .card h3 { font-size: 1.7rem; }
+    .card .card-desc { font-size: .97rem; line-height: 1.55; }
+    .card .card-ing { font-size: .85rem; }
+    .card .btn-explore { width: 100%; min-height: 50px; padding: .85rem 1.6rem; font-size: 1rem; text-align: center; }
+    .story, .ritual, .ingredients, .quiz, .faq, .cta { padding-left: 1.15rem; padding-right: 1.15rem; }
+    .story { padding-top: 3.6rem; padding-bottom: 3.6rem; gap: 2.2rem; }
+    .story h2, .ritual h2, .big-title { font-size: clamp(2.35rem, 11.5vw, 3.4rem); }
+    .story p, .section-sub { font-size: 1rem; line-height: 1.62; }
+    .story-art { min-height: 380px; border-radius: 28px; }
+    .story-art img { height: 360px; }
+    .stats { gap: .6rem; }
+    .stat b { font-size: 1.8rem; }
+    .stat span { font-size: .82rem; }
+    .ritual { padding-top: 3.6rem; padding-bottom: 3.6rem; }
+    .steps { grid-template-columns: 1fr; gap: 1rem; margin-top: 2.2rem; }
+    .step { padding: 1.4rem 1.3rem 1.5rem; }
+    .step p { font-size: .97rem; }
+    .ingredients, .quiz, .faq { padding-top: 3.6rem; padding-bottom: 3.6rem; }
+    .ing-grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; margin-top: 2.2rem; }
+    .ing-card { min-height: 176px; padding: 1.15rem; border-radius: 24px; }
+    .ing-card p { font-size: .92rem; }
+    .quiz-grid { gap: 2rem; margin-top: 2.2rem; }
+    .quiz-q { margin-bottom: 1.6rem; }
+    .quiz-q h3 { font-size: 1.05rem; }
+    .pill { min-height: 48px; padding: .7rem 1.2rem; font-size: .96rem; }
+    .quiz-reset { min-height: 44px; padding: .6rem .2rem; }
+    .quiz-result { border-radius: 28px; padding: 1.8rem 1.3rem; }
+    .quiz-result img { height: 240px; }
+    .quiz-result .btn-drink { max-width: 420px; }
+    .gallery { padding-top: 3.6rem; padding-bottom: 3.6rem; }
+    .gallery > .reveal { padding: 0 1.15rem; }
+    .g-card { width: min(66vw, 240px); border-radius: 26px; }
+    .g-card img { height: 232px; }
+    .faq-list { margin-top: 2.2rem; }
+    .faq-q { min-height: 60px; padding: 1.15rem .1rem; font-size: 1.08rem; }
+    .faq-a p { font-size: .98rem; }
+    .cta { padding-top: 4rem; padding-bottom: 4rem; }
+    .cta h2 { font-size: clamp(2.9rem, 14.5vw, 4.6rem); }
+    .cta .lead { font-size: 1rem; }
+    .cta .btn-drink { max-width: 420px; margin-left: auto; margin-right: auto; }
+    .newsletter { margin-top: 2.4rem; }
+    .newsletter-row { flex-direction: column; border-radius: 28px; padding: .55rem; }
+    .newsletter-row input { text-align: center; padding: .85rem 1rem; font-size: 16px; min-height: 50px; }
+    .newsletter-row button { width: 100%; min-height: 52px; padding: .9rem; font-size: 1rem; }
+    footer { padding: 3.2rem 1.15rem max(2rem, env(safe-area-inset-bottom, 0px)); }
+    footer .foot-word { font-size: clamp(2.2rem, 11.8vw, 4rem); }
+    .foot-cols { grid-template-columns: 1fr 1fr; gap: 1.8rem 1.2rem; margin-top: 2.4rem; }
+    .foot-brand { grid-column: 1 / -1; }
+    .foot-cols nav a { padding: .55rem 0; min-height: 44px; display: flex; align-items: center; }
+    .back-top { width: 56px; height: 56px; min-height: 56px; }
+    .foot-row { flex-direction: column; align-items: flex-start; gap: .4rem; }
+  }
+
+  /* very small phones */
+  @media (max-width: 380px) {
+    .btn-menu { padding: .6rem .85rem; font-size: .82rem; }
+    .toggle button { padding: .55rem .68rem; font-size: .82rem; }
+    .counter { font-size: 1.35rem; }
+    .arrows button { width: 48px; height: 48px; min-height: 48px; }
+    .glass-wrap { height: clamp(232px, 32dvh, 320px); }
+    .ing-grid { grid-template-columns: 1fr 1fr; gap: .65rem; }
+    .ing-card { min-height: 164px; padding: 1rem; }
+  }
+
+  /* small landscape phones: keep hero usable, don't trap scroll */
+  @media (max-height: 500px) and (max-width: 920px) {
+    .hero { min-height: 100dvh; padding-top: calc(4rem + env(safe-area-inset-top, 0px)); }
+    .giant-word { top: calc(3.7rem + env(safe-area-inset-top, 0px)); }
+    .glass-wrap { height: clamp(170px, 42dvh, 240px); }
+    .drink-desc { -webkit-line-clamp: 2; }
+    .tags { display: none; }
+    .hint { display: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -424,7 +626,21 @@
     <a href="#faq">FAQ</a>
     <button class="btn-menu" id="exploreMenuBtn" type="button">Explore Menu</button>
   </nav>
+  <button class="burger" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
 </header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <a href="#matcha-menu"><small>01</small>Matcha</a>
+  <a href="#coffee-menu"><small>02</small>Coffee</a>
+  <a href="#story"><small>03</small>Our Story</a>
+  <a href="#ritual"><small>04</small>The Ritual</a>
+  <a href="#quiz"><small>05</small>Find Your Pour</a>
+  <a href="#gallery"><small>06</small>Gallery</a>
+  <a href="#faq"><small>07</small>FAQ</a>
+  <p class="mm-tag">Velvet Pour — Matcha &amp; Coffee Club. Poured cold, every time.</p>
+</nav>
 
 <main id="top">
   <!-- ================= HERO SLIDER ================= -->
@@ -437,7 +653,7 @@
       <div class="glass-parallax" id="glassParallax">
         <div class="glass-enter" id="glassEnter">
           <div class="glass-float">
-            <img id="glassImg" src="assets/img-1-902e6edce0.webp" alt="Tall glass of Classic Matcha with a green matcha splash erupting above the rim" />
+            <img id="glassImg" src="assets/img-1-902e6edce0.webp" fetchpriority="high" alt="Tall glass of Classic Matcha with a green matcha splash erupting above the rim" />
           </div>
         </div>
       </div>
@@ -779,8 +995,10 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 var current = 0, animating = false;
 
-/* preload */
-DRINKS.forEach(function (d) { var i = new Image(); i.src = d.img; });
+/* preload the rest after the hero drink has had a head start */
+setTimeout(function () {
+  DRINKS.forEach(function (d) { var i = new Image(); i.src = d.img; });
+}, 900);
 
 /* thumbnail rail */
 DRINKS.forEach(function (d, i) {
@@ -894,6 +1112,11 @@ function render(i, dir) {
   Array.prototype.forEach.call(railEl.children, function (b, j) {
     b.classList.toggle("active", j === i);
   });
+  /* keep the active thumbnail in view in the mobile strip */
+  if (window.innerWidth <= 768 && railEl.children[i]) {
+    var btn = railEl.children[i];
+    railEl.scrollTo({ left: btn.offsetLeft - (railEl.clientWidth - btn.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
+  }
   renderOrbs();
   hero.classList.remove("enter"); void hero.offsetWidth; hero.classList.add("enter");
 }
@@ -945,6 +1168,7 @@ function animateWash(next, dir, swap) {
 function goTo(i, dir) {
   i = (i + DRINKS.length) % DRINKS.length;
   if (i === current || animating) return;
+  hero.classList.add("has-swiped");
   dir = dir || (i > current ? 1 : -1);
   if (reduced) { render(i, dir); return; }
   animating = true;
@@ -967,14 +1191,14 @@ document.addEventListener("keydown", function (e) {
 /* drag / swipe */
 var dragX = null, dragY = null;
 hero.addEventListener("pointerdown", function (e) {
-  if (e.target.closest("button, a")) return;
+  if (e.target.closest("button, a, .rail, .controls")) return;
   dragX = e.clientX; dragY = e.clientY;
 });
 hero.addEventListener("pointerup", function (e) {
   if (dragX === null) return;
   var dx = e.clientX - dragX, dy = e.clientY - dragY;
   dragX = null;
-  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
+  if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
 });
 hero.addEventListener("pointercancel", function () { dragX = null; });
 
@@ -1130,6 +1354,29 @@ document.getElementById("newsletterForm").addEventListener("submit", function (e
 document.getElementById("backTopBtn").addEventListener("click", function () {
   window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 });
+
+/* ---------- mobile menu ---------- */
+var burgerBtn = document.getElementById("burgerBtn");
+var mobileMenu = document.getElementById("mobileMenu");
+function setMenu(open) {
+  mobileMenu.classList.toggle("open", open);
+  header.classList.toggle("menu-open", open);
+  burgerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  burgerBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  document.body.style.overflow = open ? "hidden" : "";
+}
+burgerBtn.addEventListener("click", function () {
+  setMenu(!mobileMenu.classList.contains("open"));
+});
+mobileMenu.querySelectorAll("a").forEach(function (a) {
+  a.addEventListener("click", function () { setMenu(false); });
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") setMenu(false);
+});
+if (window.matchMedia("(pointer: coarse)").matches) {
+  document.querySelector(".hint").textContent = "← Swipe to explore →";
+}
 
 render(0, 1);
 onScroll();
