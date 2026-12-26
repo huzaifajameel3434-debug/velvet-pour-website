@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Velvet Pour — Matcha &amp; Coffee Club</title>
+<meta name="description" content="Velvet Pour — Matcha &amp; Coffee Club. Ceremonial-style matcha and espresso pulled short, poured over cold milk and ice." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Archivo+Black&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Archivo", system-ui, sans-serif;
+    background: #fdfcf8; color: #20180f;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; min-height: 2.25rem; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: #5a7d2a; color: #fff; }
+
+  /* ---------- header ---------- */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 60;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.15rem clamp(1.1rem, 3.5vw, 3rem);
+    color: var(--ink, #1c2a12); transition: color .5s, background .4s, box-shadow .4s, padding .4s;
+  }
+  header.scrolled { background: rgba(253,252,248,.86); backdrop-filter: blur(14px); color: #20180f; padding-top: .8rem; padding-bottom: .8rem; box-shadow: 0 1px 0 rgba(32,24,15,.07); }
+  .logo { font-size: clamp(.95rem, 1.4vw, 1.15rem); letter-spacing: .04em; font-weight: 400; white-space: nowrap;
+    display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-tag { font-size: .56rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 600; opacity: .65; margin-top: .2rem; }
+  .logo b { font-weight: 800; }
+  nav.main { display: flex; align-items: center; gap: clamp(.7rem, 1.7vw, 1.6rem); font-size: .85rem; font-weight: 500; }
+  nav.main a { padding: .55rem .1rem; opacity: .85; transition: opacity .25s; }
+  nav.main a:hover { opacity: 1; }
+  .btn-menu {
+    background: var(--btn-bg, #22350f); color: var(--btn-fg, #f4f7e8);
+    padding: .62rem 1.25rem; border-radius: 999px; font-weight: 600; font-size: .86rem;
+    transition: background .5s, color .5s, transform .25s;
+  }
+  .btn-menu:hover { transform: translateY(-1px); }
+  header.scrolled .btn-menu { background: #22350f; color: #f4f7e8; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; height: 100svh; min-height: 620px; overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 38%, var(--bg2) 0%, var(--bg) 62%, var(--bg3) 100%);
+    color: var(--ink); transition: background .6s;
+    touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .hero-grain { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background: radial-gradient(55% 42% at 50% 46%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%); }
+  .giant-word {
+    position: absolute; left: 50%; top: 15%; transform: translateX(-50%);
+    font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; line-height: .92;
+    letter-spacing: -.015em; white-space: nowrap; color: var(--accent);
+    z-index: 1; pointer-events: none;
+  }
+  .giant-word .wl { display: inline-block; overflow: hidden; vertical-align: bottom; }
+  .giant-word .wl i { display: inline-block; font-style: normal; }
+  .hero.enter .giant-word .wl i { animation: letterUp .85s cubic-bezier(.2,.9,.25,1) both; animation-delay: calc(var(--i) * 55ms); }
+  @keyframes letterUp { from { transform: translateY(112%) rotate(4deg); } to { transform: translateY(0) rotate(0); } }
+
+  .glass-wrap {
+    position: absolute; left: 50%; top: 52%; z-index: 3;
+    height: min(76svh, 820px); aspect-ratio: .52;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .glass-parallax { height: 100%; will-change: transform; position: relative; z-index: 1; }
+  .glass-enter { height: 100%; }
+  .glass-float { height: 100%; animation: floaty 5.5s ease-in-out infinite; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-14px) rotate(.4deg); } }
+  .glass-wrap img {
+    height: 100%; width: 100%; object-fit: contain;
+    filter: drop-shadow(0 34px 34px rgba(40,30,10,.28));
+  }
+  .hero.enter .glass-enter { animation: glassIn .95s cubic-bezier(.18,1.25,.3,1) both; }
+  @keyframes glassIn {
+    from { transform: translateX(calc(var(--dir,1) * 90px)) translateY(46px) scale(.9) rotate(calc(var(--dir,1) * 5deg)); opacity: 0; }
+    to { transform: translateX(0) translateY(0) scale(1) rotate(0); opacity: 1; }
+  }
+  .glass-ring {
+    position: absolute; left: 50%; bottom: .5%; transform: translateX(-50%);
+    width: 135%; aspect-ratio: 3.6; border: 1.5px solid var(--accent); opacity: .35;
+    border-radius: 50%; z-index: 0; pointer-events: none;
+  }
+  .orb { position: absolute; z-index: 2; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), var(--accent) 42%, var(--accent-deep) 100%);
+    box-shadow: inset -4px -6px 12px rgba(0,0,0,.18), 0 14px 22px rgba(40,30,10,.16);
+    animation: floaty 6s ease-in-out infinite; }
+  .hero.enter .orb { animation: orbPop .8s cubic-bezier(.2,1.4,.3,1) both, floaty 6s ease-in-out .8s infinite; }
+  @keyframes orbPop { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+  /* text block */
+  .drink-info { position: absolute; left: clamp(1.1rem, 3.5vw, 3rem); bottom: clamp(1.6rem, 6svh, 4rem); z-index: 5; max-width: 400px; }
+  .drink-info > * { }
+  .hero.enter .drink-info > * { animation: riseIn .8s cubic-bezier(.2,.9,.25,1) both; animation-delay: calc(.12s + var(--d,0) * 90ms); }
+  @keyframes riseIn { from { transform: translateY(34px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .collection { font-size: .9rem; font-weight: 600; opacity: .75; margin-bottom: .55rem; }
+  .drink-name { font-size: clamp(2.3rem, 4.2vw, 3.6rem); font-weight: 800; line-height: .98; letter-spacing: -.02em; }
+  .tagline { margin-top: 1rem; font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .drink-desc { margin-top: .65rem; font-size: 1rem; line-height: 1.5; opacity: .82; max-width: 34ch; }
+  .tags { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+  .tags span { border: 1.5px solid currentColor; border-radius: 999px; padding: .34rem .85rem; font-size: .82rem; font-weight: 500; opacity: .9; }
+  .btn-drink {
+    margin-top: 1.5rem; background: var(--btn-bg); color: var(--btn-fg);
+    padding: .95rem 2rem; border-radius: 999px; font-weight: 700; font-size: 1rem;
+    transition: transform .25s, box-shadow .25s, background .5s, color .5s;
+    box-shadow: 0 14px 28px rgba(40,30,10,.18);
+  }
+  .btn-drink:hover { transform: translateY(-2px); box-shadow: 0 20px 34px rgba(40,30,10,.22); }
+
+  /* controls */
+  .controls { position: absolute; right: clamp(4.6rem, 7vw, 6.5rem); bottom: clamp(1.6rem, 6svh, 4rem); z-index: 5; text-align: right; }
+  .hero.enter .controls { animation: riseIn .8s .35s cubic-bezier(.2,.9,.25,1) both; }
+  .toggle { display: inline-flex; background: rgba(255,255,255,.38); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 4px; }
+  .hero.dark .toggle { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.18); }
+  .toggle button { padding: .5rem 1.15rem; border-radius: 999px; font-weight: 600; font-size: .88rem; opacity: .75; transition: all .35s; }
+  .toggle button.active { background: var(--btn-bg); color: var(--btn-fg); opacity: 1; }
+  .counter { white-space: nowrap; margin-top: 1rem; font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; }
+  .counter small { font-size: .42em; opacity: .55; margin-left: .35rem; letter-spacing: .06em; }
+  .progress { margin: .8rem 0 0 auto; width: 168px; height: 2px; background: currentColor; opacity: 1; position: relative; border-radius: 2px; }
+  .progress::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .22; border-radius: 2px; }
+  .progress i { position: absolute; left: 0; top: 0; height: 100%; background: currentColor; border-radius: 2px; transition: width .7s cubic-bezier(.2,.9,.25,1); }
+  .arrows { margin-top: 1.1rem; display: flex; gap: .6rem; justify-content: flex-end; }
+  .arrows button {
+    width: 52px; height: 52px; border-radius: 50%; background: var(--btn-bg); color: var(--btn-fg);
+    display: grid; place-items: center; transition: transform .25s, background .5s, color .5s;
+    box-shadow: 0 12px 24px rgba(40,30,10,.18);
+  }
+  .arrows button:hover { transform: scale(1.08); }
+  .arrows button:active { transform: scale(.95); }
+  .arrows svg { width: 20px; height: 20px; }
+  .hint { margin-top: .85rem; font-size: .72rem; font-weight: 500; opacity: .6; letter-spacing: .02em; }
+
+  /* thumbnail rail */
+  .rail {
+    position: absolute; right: clamp(.7rem, 1.6vw, 1.4rem); top: 50%; transform: translateY(-50%); z-index: 6;
+    display: flex; flex-direction: column; gap: .3rem; padding: .55rem .4rem;
+    background: rgba(255,255,255,.34); border: 1px solid rgba(255,255,255,.55);
+    backdrop-filter: blur(12px); border-radius: 999px;
+  }
+  .hero.dark .rail { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); }
+  .rail button { width: 42px; height: 46px; border-radius: 999px; display: grid; place-items: center; position: relative; transition: background .3s, transform .3s; }
+  .rail button img { height: 38px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(40,30,10,.25)); pointer-events: none; }
+  .rail button:hover { transform: scale(1.1); }
+  .rail button.active { background: rgba(255,255,255,.85); box-shadow: 0 6px 16px rgba(40,30,10,.16); }
+  .hero.dark .rail button.active { background: rgba(255,255,255,.92); }
+
+  /* liquid wash */
+  #wash { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; visibility: hidden; }
+  #wash.on { visibility: visible; }
+
+  /* ---------- below hero ---------- */
+  .menu { background: #fdfcf8; padding: clamp(3rem, 7vw, 6rem) clamp(1.1rem, 3.5vw, 3rem) 2rem; }
+  .pour-word { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; color: #6b9a34; line-height: .85;
+    font-size: clamp(4.5rem, 15.5vw, 15rem); letter-spacing: -.02em; }
+  .pour-word span { color: #22350f; }
+  .menu-head { display: flex; align-items: baseline; gap: clamp(1rem, 3vw, 2.5rem); flex-wrap: wrap;
+    margin-top: clamp(2.5rem, 6vw, 5rem); padding-bottom: 1.1rem; border-bottom: 2px solid #20180f; }
+  .menu-head h2 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.01em; }
+  .menu-head p { font-size: clamp(.95rem, 1.4vw, 1.1rem); opacity: .7; font-weight: 500; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.8rem, 1.6vw, 1.4rem); margin-top: 1.6rem; }
+  .card { border-radius: 26px; padding: 1.4rem 1.4rem 1.6rem; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; text-align: left; width: 100%;
+    transition: transform .45s cubic-bezier(.2,.9,.25,1), box-shadow .45s; }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 30px 50px rgba(40,30,10,.16); }
+  .card .wm { position: absolute; top: 34%; left: 50%; transform: translate(-50%,-50%);
+    font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; font-size: 3.4rem; letter-spacing: .02em;
+    color: var(--card-accent); opacity: .16; white-space: nowrap; pointer-events: none; }
+  .card .card-img { height: 340px; display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 1; }
+  .card .card-img img { height: 340px; width: auto; max-width: 92%; object-fit: contain; filter: drop-shadow(0 22px 22px rgba(40,30,10,.22));
+    transition: transform .55s cubic-bezier(.2,1.2,.3,1); }
+  .card:hover .card-img img { transform: translateY(-10px) rotate(-2deg) scale(1.04); }
+  .card .collection { margin-top: 1.3rem; }
+  .card h3 { font-size: 1.65rem; font-weight: 800; line-height: 1.02; letter-spacing: -.015em; }
+  .card .card-desc { margin-top: .6rem; font-size: .92rem; line-height: 1.5; opacity: .78; flex: 1; }
+  .card .card-ing { margin-top: .9rem; font-size: .8rem; font-weight: 600; opacity: .6; }
+  .card .btn-explore { margin-top: 1.2rem; align-self: flex-start; background: #20180f; color: #fdfcf8;
+    padding: .72rem 1.7rem; border-radius: 999px; font-weight: 700; font-size: .92rem; transition: transform .25s, background .25s; }
+  .card:hover .btn-explore { background: var(--card-accent); }
+  .card.flash { animation: cardFlash 1.4s ease; }
+  @keyframes cardFlash { 0%,100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } 25%,60% { box-shadow: 0 0 0 4px var(--card-accent); } }
+  .reveal { transform: translateY(30px); }
+  .reveal.in { transform: none; transition: transform .8s cubic-bezier(.2,.9,.25,1); transition-delay: calc(var(--rd,0) * 90ms); }
+
+  /* story + ritual */
+  .story { padding: clamp(4rem, 9vw, 8rem) clamp(1.1rem, 3.5vw, 3rem); display: grid;
+    grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; background: #fdfcf8; }
+  .story .kicker { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .8rem; color: #6b9a34; }
+  .story h2 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: .98; margin-top: 1rem; }
+  .story h2 em { font-style: normal; color: #6b9a34; }
+  .story p { margin-top: 1.4rem; font-size: 1.08rem; line-height: 1.65; opacity: .8; max-width: 52ch; }
+  .story-art { position: relative; border-radius: 32px; background: radial-gradient(100% 100% at 50% 30%, #f6f9e2, #e3efc2);
+    min-height: 480px; display: grid; place-items: end center; overflow: hidden; }
+  .story-art .wm { position: absolute; top: 16%; left: 50%; transform: translateX(-50%);
+    font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; font-size: clamp(3rem, 6vw, 5rem); color: #6b9a34; opacity: .35; white-space: nowrap; }
+  .story-art img { height: 440px; object-fit: contain; position: relative; z-index: 1; filter: drop-shadow(0 26px 26px rgba(40,30,10,.22)); }
+  .ritual { background: #22350f; color: #f0f5df; padding: clamp(4rem, 9vw, 7rem) clamp(1.1rem, 3.5vw, 3rem); }
+  .ritual h2 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; font-size: clamp(2.6rem, 6.5vw, 5.4rem); line-height: .98; }
+  .ritual h2 em { font-style: normal; color: #a8cc6a; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.9rem, 2vw, 1.6rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .step { border-top: 2px solid rgba(240,245,223,.25); padding-top: 1.4rem; }
+  .step .num { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; font-size: 3rem; color: #a8cc6a; line-height: 1; }
+  .step h3 { font-size: 1.5rem; font-weight: 800; margin-top: .8rem; }
+  .step p { margin-top: .6rem; line-height: 1.6; opacity: .8; }
+  footer { background: #170f08; color: #f4ead9; padding: clamp(3.5rem, 8vw, 6rem) clamp(1.1rem, 3.5vw, 3rem) 2.5rem; overflow: hidden; }
+  footer .foot-word { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; font-size: clamp(2.6rem, 9.2vw, 9rem);
+    line-height: .95; white-space: nowrap; letter-spacing: -.01em; }
+  footer .foot-word em { font-style: normal; color: #a8cc6a; }
+  .foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    margin-top: 2.5rem; padding-top: 1.6rem; border-top: 1px solid rgba(244,234,217,.2); font-size: .9rem; opacity: .9; }
+  .foot-row nav { display: flex; gap: 1.6rem; font-weight: 500; }
+  .foot-row a { padding: .5rem 0; }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .story { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    nav.main a { display: none; }
+    .hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; padding: 4.1rem 1.1rem .9rem; }
+    .giant-word { top: 9.5%; }
+    .glass-wrap { position: relative; left: auto; top: auto; transform: none; margin: 1.05rem auto 0;
+      height: 32svh; min-height: 262px; order: 1; }
+    .glass-ring { display: none; }
+    .orb { display: none; }
+    .drink-info { position: relative; left: auto; bottom: auto; order: 2; max-width: none; margin-top: .15rem; }
+    .drink-name { font-size: 1.95rem; }
+    .drink-name br { display: none; }
+    .drink-desc { font-size: .95rem; }
+    .btn-drink { padding: .72rem 1.6rem; margin-top: .9rem; }
+    .tagline { margin-top: .6rem; }
+    .drink-desc { margin-top: .45rem; }
+    .tags { margin-top: .8rem; }
+    .rail { position: relative; right: auto; top: auto; transform: none; order: 3;
+      flex-direction: row; justify-content: center; margin: .85rem auto 0; width: fit-content; max-width: 100%; }
+    .rail button { width: 36px; height: 40px; }
+    .rail button img { height: 32px; }
+    .controls { position: relative; right: auto; bottom: auto; order: 4; margin-top: .75rem;
+      display: flex; align-items: center; justify-content: space-between; text-align: left; gap: .8rem; }
+    .counter { margin-top: 0; font-size: 1.9rem; }
+    .progress, .hint { display: none; }
+    .arrows { margin-top: 0; }
+    .arrows button { width: 48px; height: 48px; }
+    .toggle button { padding: .5rem .95rem; }
+    .cards { grid-template-columns: 1fr; }
+    .card .card-img { height: 300px; }
+    .card .card-img img { height: 300px; }
+    .story-art { min-height: 400px; }
+    .story-art img { height: 380px; }
+  }
+
+  /* ---------- extra sections ---------- */
+  .kicker { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .8rem; color: #6b9a34; }
+  .kicker-light { color: #a8cc6a; }
+  .big-title { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900;
+    font-size: clamp(2.6rem, 6.5vw, 5.4rem); line-height: .98; margin-top: 1rem; letter-spacing: -.01em; }
+  .big-title em { font-style: normal; color: #6b9a34; }
+  .section-sub { margin-top: 1.1rem; font-size: 1.05rem; line-height: 1.65; opacity: .78; max-width: 54ch; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.4rem;
+    border-top: 2px solid rgba(32,24,15,.12); padding-top: 1.5rem; }
+  .stat b { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900;
+    font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1; display: block; color: #22350f; }
+  .stat span { display: block; margin-top: .45rem; font-size: .88rem; font-weight: 600; opacity: .68; line-height: 1.4; }
+  .step { border-top: 0; border-radius: 26px; padding: 1.6rem 1.5rem 1.8rem; color: #20180f; }
+  .step:nth-child(1) { background: #eef4d2; } .step:nth-child(1) .num { color: #6b8f3a; }
+  .step:nth-child(2) { background: #fde3ee; } .step:nth-child(2) .num { color: #d9043d; }
+  .step:nth-child(3) { background: #fbe3ae; } .step:nth-child(3) .num { color: #b96a12; }
+  .step:nth-child(4) { background: #e9dccb; } .step:nth-child(4) .num { color: #5a3a16; }
+
+  .ingredients { background: #fdfcf8; padding: clamp(4rem, 9vw, 7rem) clamp(1.1rem, 3.5vw, 3rem); }
+  .ing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.8rem, 1.6vw, 1.4rem); margin-top: clamp(2.2rem, 5vw, 3.5rem); }
+  .ing-card { border-radius: 26px; padding: 1.5rem; min-height: 205px; display: flex; flex-direction: column;
+    transition: transform .4s cubic-bezier(.2,.9,.25,1); }
+  .ing-card:hover { transform: translateY(-6px) rotate(-.6deg); }
+  .ing-initial { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; font-size: 2.7rem; line-height: 1; color: var(--ing-accent); }
+  .ing-card h3 { margin-top: auto; padding-top: 1.3rem; font-size: 1.28rem; font-weight: 800; letter-spacing: -.01em; }
+  .ing-card p { margin-top: .45rem; font-size: .93rem; line-height: 1.55; opacity: .78; }
+
+  .quiz { background: radial-gradient(90% 120% at 85% 0%, #3a2a20 0%, #1d1208 55%); color: #f7ede3;
+    padding: clamp(4rem, 9vw, 7rem) clamp(1.1rem, 3.5vw, 3rem); overflow: hidden; }
+  .quiz .big-title em { color: #a8cc6a; }
+  .quiz-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 4.5rem);
+    margin-top: clamp(2.2rem, 5vw, 3.5rem); align-items: start; }
+  .quiz-q { margin-bottom: 1.9rem; }
+  .quiz-q h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: .85rem; }
+  .quiz-q h3 span { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900; color: #a8cc6a; margin-right: .6rem; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .pill { border: 1.5px solid rgba(247,237,227,.45); color: #f7ede3; border-radius: 999px;
+    padding: .62rem 1.15rem; font-weight: 600; font-size: .93rem; transition: all .25s; }
+  .pill:hover { border-color: #f7ede3; transform: translateY(-1px); }
+  .pill.active { background: #f7ede3; color: #1d1208; border-color: #f7ede3; }
+  .quiz-reset { font-weight: 600; font-size: .9rem; opacity: .65; text-decoration: underline; text-underline-offset: 4px; padding: .5rem 0; }
+  .quiz-reset:hover { opacity: 1; }
+  .quiz-result { background: #f7ede3; color: #20180f; border-radius: 30px; padding: 2rem 1.8rem;
+    min-height: 460px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .quiz-result img { height: 270px; width: auto; object-fit: contain; filter: drop-shadow(0 24px 24px rgba(40,30,10,.25)); }
+  .quiz-result h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -.015em; margin-top: 1.1rem; }
+  .quiz-result p { margin-top: .55rem; line-height: 1.6; opacity: .8; max-width: 38ch; }
+  .quiz-result .collection { opacity: .6; margin-bottom: 0; }
+  .quiz-result .btn-drink { background: #22350f; color: #f4f7e8; }
+  .quiz-empty-word { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900;
+    font-size: 7rem; line-height: 1; color: #6b9a34; opacity: .35; }
+  .quiz-result.pop img, .quiz-result.pop h3 { animation: riseIn .6s cubic-bezier(.2,.9,.25,1) both; }
+
+  .gallery { background: #fdfcf8; padding: clamp(4rem, 9vw, 7rem) 0 clamp(4rem, 9vw, 7rem); overflow: hidden; }
+  .gallery > .reveal { padding: 0 clamp(1.1rem, 3.5vw, 3rem); }
+  .marquee { margin-top: clamp(2.2rem, 5vw, 3.5rem); overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .marquee-track { display: flex; gap: 1rem; width: max-content; padding: .5rem .5rem 1.2rem;
+    animation: marqueeMove 38s linear infinite; }
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+  @keyframes marqueeMove { to { transform: translateX(-50%); } }
+  .g-card { width: 252px; flex: 0 0 auto; border-radius: 28px; padding: 1.25rem; text-align: left; color: #20180f;
+    transition: transform .35s cubic-bezier(.2,.9,.25,1), box-shadow .35s; }
+  .g-card:hover { transform: translateY(-7px) rotate(-1deg); box-shadow: 0 26px 42px rgba(40,30,10,.16); }
+  .g-card img { height: 272px; width: 100%; object-fit: contain; pointer-events: none;
+    filter: drop-shadow(0 20px 20px rgba(40,30,10,.22)); }
+  .g-card h3 { margin-top: 1rem; font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; }
+  .g-card p { margin-top: .25rem; font-size: .86rem; font-weight: 600; opacity: .62; }
+
+  .faq { background: #eef4d2; padding: clamp(4rem, 9vw, 7rem) clamp(1.1rem, 3.5vw, 3rem); }
+  .faq-list { margin-top: clamp(2.2rem, 5vw, 3.5rem); max-width: 880px; }
+  .faq-item { border-top: 2px solid rgba(32,24,15,.14); }
+  .faq-item:last-child { border-bottom: 2px solid rgba(32,24,15,.14); }
+  .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    text-align: left; padding: 1.3rem .2rem; font-size: clamp(1.05rem, 2vw, 1.32rem); font-weight: 700; color: #20180f; }
+  .faq-icon { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: #22350f; color: #f4f7e8;
+    display: grid; place-items: center; font-size: 1.35rem; font-weight: 400; line-height: 1; transition: transform .35s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .45s cubic-bezier(.2,.9,.25,1); }
+  .faq-a p { padding: 0 .2rem 1.5rem; line-height: 1.68; opacity: .82; max-width: 70ch; font-size: 1rem; }
+
+  .cta { text-align: center; overflow: hidden;
+    padding: clamp(4.5rem, 10vw, 8rem) clamp(1.1rem, 3.5vw, 3rem);
+    background:
+      radial-gradient(58% 88% at 10% 18%, rgba(251,211,228,.95) 0%, rgba(251,211,228,0) 62%),
+      radial-gradient(55% 85% at 90% 14%, rgba(215,230,174,.95) 0%, rgba(215,230,174,0) 62%),
+      radial-gradient(72% 92% at 50% 112%, rgba(249,207,156,.95) 0%, rgba(249,207,156,0) 66%),
+      #fdf6e9; }
+  .cta h2 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 900;
+    font-size: clamp(3rem, 9vw, 8.2rem); line-height: .95; margin-top: 1.1rem; letter-spacing: -.01em; }
+  .cta h2 em { font-style: normal; color: #6b9a34; }
+  .cta .lead { margin: 1.5rem auto 0; max-width: 52ch; line-height: 1.68; opacity: .82; font-size: 1.06rem; }
+  .cta .btn-drink { background: #22350f; color: #f4f7e8; }
+  .newsletter { margin: 2.8rem auto 0; max-width: 560px; }
+  .newsletter label { font-weight: 700; display: block; margin-bottom: .85rem; font-size: 1.02rem; }
+  .newsletter-row { display: flex; gap: .5rem; background: #fff; border: 1.5px solid rgba(32,24,15,.16);
+    border-radius: 999px; padding: .35rem; box-shadow: 0 16px 32px rgba(40,30,10,.10); }
+  .newsletter-row input { flex: 1; min-width: 0; border: 0; background: transparent; padding: .65rem 1.05rem;
+    font: inherit; color: #20180f; outline: none; }
+  .newsletter-row button { background: #22350f; color: #f4f7e8; border-radius: 999px;
+    padding: .72rem 1.6rem; font-weight: 700; white-space: nowrap; transition: transform .25s; }
+  .newsletter-row button:hover { transform: translateY(-1px); }
+  .newsletter-note { margin-top: .85rem; font-size: .86rem; opacity: .65; }
+  .newsletter-msg { margin-top: 1rem; font-weight: 700; color: #3f6212; min-height: 1.45em; }
+
+  .foot-tag { margin-top: 1rem; font-size: 1.02rem; font-weight: 600; opacity: .8; }
+  .foot-cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin-top: 3rem; padding-top: 2.2rem; border-top: 1px solid rgba(244,234,217,.2); }
+  .foot-cols h4 { font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: #a8cc6a; margin-bottom: 1rem; }
+  .foot-cols nav { display: flex; flex-direction: column; gap: .35rem; }
+  .foot-cols nav a { opacity: .85; padding: .32rem 0; font-weight: 500; transition: opacity .25s, transform .25s; }
+  .foot-cols nav a:hover { opacity: 1; transform: translateX(3px); }
+  .foot-brand p { line-height: 1.65; opacity: .75; max-width: 36ch; }
+  .back-top { width: 58px; height: 58px; border-radius: 50%; background: #f4ead9; color: #170f08;
+    display: grid; place-items: center; align-self: start; transition: transform .25s; }
+  .back-top:hover { transform: translateY(-4px); }
+
+  @media (max-width: 900px) {
+    .ing-grid { grid-template-columns: repeat(2, 1fr); }
+    .quiz-grid { grid-template-columns: 1fr; }
+    .foot-cols { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .steps { grid-template-columns: 1fr; }
+    .stats { gap: .7rem; }
+    .stat b { font-size: 1.75rem; }
+    .stat span { font-size: .8rem; }
+    .ing-card { min-height: 168px; padding: 1.15rem; }
+    .ing-initial { font-size: 2.1rem; }
+    .ing-card h3 { font-size: 1.08rem; }
+    .quiz-result { min-height: 0; padding: 1.7rem 1.3rem; }
+    .quiz-result img { height: 230px; }
+    .g-card { width: 202px; }
+    .g-card img { height: 218px; }
+    .newsletter-row { flex-direction: column; border-radius: 26px; padding: .55rem; }
+    .newsletter-row input { text-align: center; padding: .8rem 1rem; }
+    .newsletter-row button { width: 100%; padding: .85rem; }
+    .foot-cols { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: 1 / -1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+    .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <a class="logo" href="#top" aria-label="Velvet Pour — home"><span class="logo-name">VELVET <b>POUR</b></span><span class="logo-tag">Matcha &amp; Coffee Club</span></a>
+  <nav class="main" aria-label="Main">
+    <a href="#matcha-menu">Matcha</a>
+    <a href="#coffee-menu">Coffee</a>
+    <a href="#story">Our Story</a>
+    <a href="#ritual">The Ritual</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#faq">FAQ</a>
+    <button class="btn-menu" id="exploreMenuBtn" type="button">Explore Menu</button>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- ================= HERO SLIDER ================= -->
+  <section class="hero enter" id="hero" aria-label="Featured drinks">
+    <div class="hero-grain"></div>
+    <div class="giant-word" id="giantWord" aria-hidden="true"></div>
+    <div id="orbs" aria-hidden="true"></div>
+
+    <div class="glass-wrap" id="glassWrap">
+      <div class="glass-parallax" id="glassParallax">
+        <div class="glass-enter" id="glassEnter">
+          <div class="glass-float">
+            <img id="glassImg" src="assets/img-1-902e6edce0.webp" alt="Tall glass of Classic Matcha with a green matcha splash erupting above the rim" />
+          </div>
+        </div>
+      </div>
+      <div class="glass-ring" aria-hidden="true"></div>
+    </div>
+
+    <div class="drink-info" id="drinkInfo" aria-live="polite"></div>
+
+    <div class="controls" id="controls">
+      <div class="toggle" role="tablist" aria-label="Collection">
+        <button type="button" id="toggleMatcha" class="active">Matcha</button>
+        <button type="button" id="toggleCoffee">Coffee</button>
+      </div>
+      <div class="counter"><span id="counterNow">01</span><small>/ 08</small></div>
+      <div class="progress" aria-hidden="true"><i id="progressFill" style="width:12.5%"></i></div>
+      <div class="arrows">
+        <button type="button" id="prevBtn" aria-label="Previous drink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+        </button>
+        <button type="button" id="nextBtn" aria-label="Next drink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p class="hint">Drag, swipe or use ← → to explore</p>
+    </div>
+
+    <div class="rail" id="rail" aria-label="All drinks"></div>
+
+    <svg id="wash" aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <filter id="liquid" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="7" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="150" />
+        </filter>
+      </defs>
+      <g filter="url(#liquid)">
+        <circle id="washCircle" cx="50%" cy="55%" r="0" fill="#69a832" />
+        <ellipse id="washSwirl1" cx="40%" cy="40%" rx="0" ry="0" fill="#ffffff" opacity="0.16" />
+        <ellipse id="washSwirl2" cx="62%" cy="68%" rx="0" ry="0" fill="#ffffff" opacity="0.12" />
+        <ellipse id="washSwirl3" cx="55%" cy="30%" rx="0" ry="0" fill="#000000" opacity="0.10" />
+      </g>
+    </svg>
+  </section>
+
+  <!-- ================= MENU ================= -->
+  <section class="menu" id="menu">
+    <div class="pour-word" aria-hidden="true">VELVET<span>.</span></div>
+
+    <div class="menu-head" id="matcha-menu">
+      <h2>MATCHA</h2>
+      <p>Ceremonial-style green, poured over milk and ice</p>
+    </div>
+    <div class="cards" id="matchaCards"></div>
+
+    <div class="menu-head" id="coffee-menu">
+      <h2>COFFEE</h2>
+      <p>Espresso pulled short, poured over cold milk</p>
+    </div>
+    <div class="cards" id="coffeeCards"></div>
+  </section>
+
+  <!-- ================= STORY ================= -->
+  <section class="story" id="story">
+    <div class="reveal">
+      <p class="kicker">Our Story</p>
+      <h2>POURED,<br />NOT <em>RUSHED.</em></h2>
+      <p>Velvet Pour started with one simple obsession: the moment a drink hits cold milk and ice. Matcha whisked until it turns to silk. Espresso pulled short so it stays sweet. Fruit puréed fresh, never from a syrup bottle.</p>
+      <p>Every glass is built in layers you can see — green over white, berry under milk, caramel ribboned through cream — because a drink should look as good as the first sip tastes.</p>
+      <p>Nothing here is rushed or shaken into one flat colour. The pour is slow on purpose, so the layers marble as you drink and every sip tastes a little different from the last.</p>
+      <div class="stats">
+        <div class="stat"><b>8</b><span>Signature pours</span></div>
+        <div class="stat"><b>2</b><span>Collections — matcha &amp; coffee</span></div>
+        <div class="stat"><b>100%</b><span>Layered by hand</span></div>
+      </div>
+    </div>
+    <div class="story-art reveal" style="--rd:1" aria-hidden="true">
+      <div class="wm">MATCHA</div>
+      <img src="assets/img-2-aab2662f82.webp" alt="" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- ================= RITUAL ================= -->
+  <section class="ritual" id="ritual">
+    <h2>THE <em>RITUAL</em></h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">01</div>
+        <h3>Whisk / Pull</h3>
+        <p>Stone-ground matcha is whisked smooth with warm water. Espresso is pulled short and hot, so the crema stays sweet and never bitter.</p>
+      </div>
+      <div class="step reveal" style="--rd:1">
+        <div class="num">02</div>
+        <h3>Layer</h3>
+        <p>Fruit purée or caramel goes in first, then cold milk and clear ice — each layer kept clean so the colours stay stacked.</p>
+      </div>
+      <div class="step reveal" style="--rd:2">
+        <div class="num">03</div>
+        <h3>Pour</h3>
+        <p>The matcha or espresso pours slow, over the top, so it marbles through the milk instead of mixing away.</p>
+      </div>
+      <div class="step reveal" style="--rd:3">
+        <div class="num">04</div>
+        <h3>Sip</h3>
+        <p>Drink it while the layers are still settling. Grassy, creamy, quietly sweet — that first cold sip is the whole point.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INGREDIENTS ================= -->
+  <section class="ingredients" id="ingredients">
+    <div class="reveal">
+      <p class="kicker">Ingredients</p>
+      <h2 class="big-title">WHAT GOES<br />IN THE <em>GLASS</em></h2>
+      <p class="section-sub">Eight simple things, treated properly. No syrup shortcuts where fresh fruit will do, and nothing in the glass you cannot pronounce.</p>
+    </div>
+    <div class="ing-grid">
+      <div class="ing-card reveal" style="background:#eef4d2;--ing-accent:#6b8f3a"><div class="ing-initial">M</div><h3>Matcha Powder</h3><p>Stone-ground green tea, whisked smooth so it pours like silk.</p></div>
+      <div class="ing-card reveal" style="--rd:1;background:#fde3ee;--ing-accent:#d9043d"><div class="ing-initial">S</div><h3>Strawberries</h3><p>Fresh berries puréed for the sweet layer under the milk.</p></div>
+      <div class="ing-card reveal" style="--rd:2;background:#fdeeda;--ing-accent:#e06a00"><div class="ing-initial">M</div><h3>Mango</h3><p>Golden mango purée and cubes for a sunny, tropical base.</p></div>
+      <div class="ing-card reveal" style="--rd:3;background:#f7f0dc;--ing-accent:#7a9a2e"><div class="ing-initial">C</div><h3>Coconut</h3><p>Creamy coconut milk with a soft, nutty finish.</p></div>
+      <div class="ing-card reveal" style="background:#f3e8d5;--ing-accent:#7a4a21"><div class="ing-initial">E</div><h3>Espresso</h3><p>Pulled short and hot, so it stays sweet over cold milk.</p></div>
+      <div class="ing-card reveal" style="--rd:1;background:#fbe3ae;--ing-accent:#b96a12"><div class="ing-initial">C</div><h3>Caramel</h3><p>Slow caramel ribboned through the glass, never just on top.</p></div>
+      <div class="ing-card reveal" style="--rd:2;background:#e9dccb;--ing-accent:#5a3a16"><div class="ing-initial">D</div><h3>Dark Chocolate</h3><p>Deep cocoa sauce for the mocha — rich from first sip to last.</p></div>
+      <div class="ing-card reveal" style="--rd:3;background:#f4f7e8;--ing-accent:#445c14"><div class="ing-initial">M</div><h3>Milk &amp; Ice</h3><p>Cold milk and clear ice in every glass — the canvas for the pour.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= FIND YOUR POUR (QUIZ) ================= -->
+  <section class="quiz" id="quiz">
+    <div class="reveal">
+      <p class="kicker kicker-light">Find Your Pour</p>
+      <h2 class="big-title">NOT SURE?<br />LET'S <em>PICK ONE.</em></h2>
+      <p class="section-sub">Three quick questions and we will point you at the glass that fits your mood.</p>
+    </div>
+    <div class="quiz-grid">
+      <div class="reveal">
+        <div class="quiz-q" data-q="mood">
+          <h3><span>01</span>What is the mood?</h3>
+          <div class="pill-row">
+            <button type="button" class="pill" data-val="fresh">Fresh &amp; light</button>
+            <button type="button" class="pill" data-val="cozy">Sweet &amp; cozy</button>
+            <button type="button" class="pill" data-val="bold">Bold &amp; strong</button>
+            <button type="button" class="pill" data-val="fruity">Fruity &amp; bright</button>
+          </div>
+        </div>
+        <div class="quiz-q" data-q="sweet">
+          <h3><span>02</span>How sweet do you like it?</h3>
+          <div class="pill-row">
+            <button type="button" class="pill" data-val="barely">Barely sweet</button>
+            <button type="button" class="pill" data-val="balanced">Balanced</button>
+            <button type="button" class="pill" data-val="dessert">Dessert-level</button>
+          </div>
+        </div>
+        <div class="quiz-q" data-q="base">
+          <h3><span>03</span>Green or coffee?</h3>
+          <div class="pill-row">
+            <button type="button" class="pill" data-val="matcha">Matcha green</button>
+            <button type="button" class="pill" data-val="coffee">Coffee</button>
+            <button type="button" class="pill" data-val="surprise">Surprise me</button>
+          </div>
+        </div>
+        <button type="button" class="quiz-reset" id="quizReset">Start over</button>
+      </div>
+      <div class="quiz-result reveal" style="--rd:1" id="quizResult" aria-live="polite">
+        <div class="quiz-empty-word" aria-hidden="true">?</div>
+        <h3>Your pour appears here</h3>
+        <p>Pick one answer from each row and your match will show up in this glass.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <section class="gallery" id="gallery">
+    <div class="reveal">
+      <p class="kicker">Gallery</p>
+      <h2 class="big-title">EVERY GLASS,<br /><em>LAYERED.</em></h2>
+      <p class="section-sub">All eight signature pours. Tap any glass to see it up close at the top of the page.</p>
+    </div>
+    <div class="marquee reveal" id="marquee">
+      <div class="marquee-track" id="galleryTrack"></div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq">
+    <div class="reveal">
+      <p class="kicker">FAQ</p>
+      <h2 class="big-title">GOOD<br /><em>QUESTIONS</em></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">What exactly is matcha?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Matcha is stone-ground green tea whisked into water instead of steeped, so you drink the whole leaf. It tastes grassy, creamy and quietly sweet — and poured over cold milk it turns into the layered green glass you see at the top of this page.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Does matcha have caffeine?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Yes. Matcha naturally contains caffeine, generally less than a shot of espresso, and people often describe the lift as calmer and steadier than coffee. If you want the strongest kick, go for one of the espresso pours instead.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">How sweet are the drinks?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>It depends on the glass. Classic Matcha and Iced Latte are barely sweet, the fruit matchas sit in the middle, and Caramel Latte, Spanish Latte and Dark Mocha are the dessert-leaning ones. The Find Your Pour quiz above will match a sweetness level to a drink for you.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Can I swap the milk?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>The Coconut Matcha is already built on coconut milk. For the other pours, oat or almond milk both layer beautifully — oat keeps things creamy, almond keeps them light. Any café making these can swap the milk without changing the idea of the drink.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Can I customise my drink?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Of course — that is half the fun. Less ice, extra matcha, a double shot, half the caramel: small changes shift the balance of a layered drink a lot, so start from the closest signature pour and adjust one thing at a time.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">How does ordering work here?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>This page is a showcase of the Velvet Pour menu and the drinks themselves — there is no checkout or ordering on the site. Use it to explore the eight pours, find your favourite, and see exactly what goes into every glass.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISIT / CTA ================= -->
+  <section class="cta" id="visit">
+    <div class="reveal">
+      <p class="kicker">Velvet Pour — Matcha &amp; Coffee Club</p>
+      <h2>COME,<br />SIP <em>SLOW.</em></h2>
+      <p class="lead">Eight signature pours, layered by hand and poured cold. Start with the menu, or let the quiz pick your first glass.</p>
+      <button type="button" class="btn-drink" id="ctaMenuBtn">Explore Menu</button>
+      <form class="newsletter" id="newsletterForm" novalidate>
+        <label for="newsletterEmail">Get the next pour in your inbox</label>
+        <div class="newsletter-row">
+          <input type="email" id="newsletterEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
+          <button type="submit">Join</button>
+        </div>
+        <p class="newsletter-note">Demo signup for this showcase — your email is not stored or sent anywhere.</p>
+        <p class="newsletter-msg" id="newsletterMsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-word">VELVET <em>POUR</em></div>
+    <p class="foot-tag">Matcha &amp; Coffee Club — poured cold, every time.</p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <h4>Velvet Pour</h4>
+        <p>Ceremonial-style matcha and espresso pulled short, layered over cold milk and ice. Eight signature pours, two collections.</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <nav aria-label="Footer menu">
+          <a href="#matcha-menu">Matcha</a>
+          <a href="#coffee-menu">Coffee</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#quiz">Find Your Pour</a>
+        </nav>
+      </div>
+      <div>
+        <h4>The Club</h4>
+        <nav aria-label="Footer club">
+          <a href="#story">Our Story</a>
+          <a href="#ritual">The Ritual</a>
+          <a href="#ingredients">Ingredients</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+      <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+      </button>
+    </div>
+    <div class="foot-row">
+      <span>Showcase website — demo content</span>
+      <span>Velvet Pour · Matcha &amp; Coffee Club</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+var DRINKS = [
+  { name: "Classic <br>Matcha", plain: "Classic Matcha", word: "MATCHA", collection: "Matcha collection", group: "matcha",
+    tagline: "Green never tasted this good.",
+    desc: "Stone-ground matcha whisked smooth and poured over cold milk and ice. Grassy, creamy, quietly sweet.",
+    tags: ["Matcha powder", "Tea leaves", "Milk", "Ice"], img: "assets/img-1-902e6edce0.webp",
+    bg: "#e6efc8", bg2: "#f7f9e4", bg3: "#d7e6ae", accent: "#6b8f3a", deep: "#3f6212", ink: "#1c2a12",
+    btnBg: "#2c4a12", btnFg: "#f4f7e8", wash: "#69a832", card: "#eef4d2", dark: false },
+  { name: "Strawberry <br>Matcha", plain: "Strawberry Matcha", word: "BERRY", collection: "Matcha collection", group: "matcha",
+    tagline: "Sweet meets earthy.",
+    desc: "Fresh strawberry purée under a layer of milk, finished with a bright matcha pour.",
+    tags: ["Strawberries", "Strawberry purée", "Milk", "Matcha"], img: "assets/img-3-0e3167884b.webp",
+    bg: "#fbd3e4", bg2: "#fdeaf2", bg3: "#f6b8d2", accent: "#d9043d", deep: "#8f0229", ink: "#4a0a1e",
+    btnBg: "#a30330", btnFg: "#fff0f5", wash: "#e0114f", card: "#fde3ee", dark: false },
+  { name: "Coconut <br>Matcha", plain: "Coconut Matcha", word: "COCONUT", collection: "Matcha collection", group: "matcha",
+    tagline: "A little tropical escape.",
+    desc: "Creamy coconut milk and matcha, marbled over ice for a soft, nutty finish.",
+    tags: ["Coconut milk", "Coconut pieces", "Matcha", "Ice"], img: "assets/img-4-c538052d27.webp",
+    bg: "#f3ecd2", bg2: "#fbf6e2", bg3: "#e9ddb4", accent: "#7a9a2e", deep: "#4d6414", ink: "#2e3312",
+    btnBg: "#445c14", btnFg: "#f7f9e8", wash: "#93b83a", card: "#f7f0dc", dark: false },
+  { name: "Mango <br>Matcha", plain: "Mango Matcha", word: "MANGO", collection: "Matcha collection", group: "matcha",
+    tagline: "Sip the sunshine.",
+    desc: "Golden mango purée, cold milk and matcha stacked in three sunny layers.",
+    tags: ["Mango cubes", "Mango purée", "Milk", "Matcha"], img: "assets/img-2-aab2662f82.webp",
+    bg: "#fde3c2", bg2: "#fdf0dc", bg3: "#f9cf9c", accent: "#e06a00", deep: "#96450a", ink: "#451f00",
+    btnBg: "#9a4a06", btnFg: "#fff6e8", wash: "#f59b00", card: "#fdeeda", dark: false },
+  { name: "Iced <br>Latte", plain: "Iced Latte", word: "COFFEE", collection: "Coffee collection", group: "coffee",
+    tagline: "Pulled short, poured cold.",
+    desc: "Espresso pulled short, poured over cold milk and ice. Clean, bold, quietly sweet.",
+    tags: ["Espresso", "Milk", "Ice", "Coffee beans"], img: "assets/img-5-11692883ff.webp",
+    bg: "#eee0cb", bg2: "#f8f0e0", bg3: "#e0cba6", accent: "#7a4a21", deep: "#4c2c10", ink: "#2b1a0c",
+    btnBg: "#4c2c10", btnFg: "#f9f1e2", wash: "#8a5a2b", card: "#f3e8d5", dark: false },
+  { name: "Caramel <br>Latte", plain: "Caramel Latte", word: "CARAMEL", collection: "Coffee collection", group: "coffee",
+    tagline: "A little more indulgence.",
+    desc: "Espresso, milk and slow caramel ribboned through cold milk and ice.",
+    tags: ["Caramel", "Espresso", "Milk", "Ice"], img: "assets/img-6-53a10f6423.webp",
+    bg: "#f6dcb4", bg2: "#fcecd2", bg3: "#efc98c", accent: "#b96a12", deep: "#7a4206", ink: "#3a2005",
+    btnBg: "#7a4206", btnFg: "#fff6e4", wash: "#d98a1f", card: "#fbe3ae", dark: false },
+  { name: "Spanish <br>Latte", plain: "Spanish Latte", word: "SPANISH", collection: "Coffee collection", group: "coffee",
+    tagline: "Sweet, slow, golden.",
+    desc: "Espresso softened with condensed milk over ice for a rich, rounded finish.",
+    tags: ["Espresso", "Condensed milk", "Milk", "Ice"], img: "assets/img-7-536132b928.webp",
+    bg: "#f0dec4", bg2: "#f9eeda", bg3: "#e2c69c", accent: "#8a5a2b", deep: "#5a3a16", ink: "#33200d",
+    btnBg: "#5a3a16", btnFg: "#fbf2e0", wash: "#b07a3f", card: "#f5e7d0", dark: false },
+  { name: "Dark <br>Mocha", plain: "Dark Mocha", word: "MOCHA", collection: "Coffee collection", group: "coffee",
+    tagline: "Give in to the dark side.",
+    desc: "Dark chocolate sauce, espresso and milk. Deep cocoa from the first sip to the last.",
+    tags: ["Dark chocolate", "Espresso", "Cocoa", "Milk"], img: "assets/img-8-2797e42979.webp",
+    bg: "#3a2a20", bg2: "#54402f", bg3: "#241811", accent: "#c9a27e", deep: "#8a6f5c", ink: "#f7ede3",
+    btnBg: "#f7ede3", btnFg: "#2b1a0c", wash: "#40261a", card: "#e9dccb", dark: true }
+];
+
+var hero = document.getElementById("hero");
+var header = document.getElementById("siteHeader");
+var wordEl = document.getElementById("giantWord");
+var infoEl = document.getElementById("drinkInfo");
+var glassImg = document.getElementById("glassImg");
+var orbsEl = document.getElementById("orbs");
+var counterNow = document.getElementById("counterNow");
+var progressFill = document.getElementById("progressFill");
+var railEl = document.getElementById("rail");
+var wash = document.getElementById("wash");
+var washCircle = document.getElementById("washCircle");
+var swirls = [document.getElementById("washSwirl1"), document.getElementById("washSwirl2"), document.getElementById("washSwirl3")];
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var current = 0, animating = false;
+
+/* preload */
+DRINKS.forEach(function (d) { var i = new Image(); i.src = d.img; });
+
+/* thumbnail rail */
+DRINKS.forEach(function (d, i) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Show " + d.plain);
+  b.innerHTML = '<img src="' + d.img + '" alt="" />';
+  b.addEventListener("click", function () { goTo(i, i > current ? 1 : -1); });
+  railEl.appendChild(b);
+});
+
+/* menu cards */
+function buildCards(containerId, group) {
+  var box = document.getElementById(containerId);
+  DRINKS.forEach(function (d, i) {
+    if (d.group !== group) return;
+    var card = document.createElement("article");
+    card.className = "card reveal";
+    card.id = "card-" + i;
+    card.style.background = d.card;
+    card.style.setProperty("--card-accent", d.accent);
+    card.style.setProperty("--rd", i % 4);
+    card.innerHTML =
+      '<div class="wm" aria-hidden="true">' + d.word + "</div>" +
+      '<div class="card-img"><img src="' + d.img + '" alt="Tall glass of ' + d.plain + '" loading="lazy" /></div>' +
+      '<p class="collection">' + d.collection + "</p>" +
+      "<h3>" + d.plain + "</h3>" +
+      '<p class="card-desc">' + d.desc + "</p>" +
+      '<p class="card-ing">' + d.tags.join(" · ") + "</p>" +
+      '<button type="button" class="btn-explore">Explore</button>';
+    card.querySelector(".btn-explore").addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+      setTimeout(function () { goTo(i, i > current ? 1 : -1); }, reduced ? 0 : 450);
+    });
+    box.appendChild(card);
+  });
+}
+buildCards("matchaCards", "matcha");
+buildCards("coffeeCards", "coffee");
+
+/* orbs */
+var ORB_SPOTS = [
+  { left: "16%", top: "30%", size: 34 }, { left: "80%", top: "24%", size: 22 },
+  { left: "72%", top: "62%", size: 42 }, { left: "24%", top: "66%", size: 18 },
+  { left: "86%", top: "46%", size: 16 }
+];
+function renderOrbs() {
+  orbsEl.innerHTML = "";
+  ORB_SPOTS.forEach(function (s, i) {
+    var o = document.createElement("div");
+    o.className = "orb";
+    o.style.left = s.left; o.style.top = s.top;
+    o.style.width = s.size + "px"; o.style.height = s.size + "px";
+    o.style.animationDelay = (i * 0.12) + "s, " + (0.8 + i * 0.3) + "s";
+    o.dataset.depth = (i % 3 + 1) * 6;
+    orbsEl.appendChild(o);
+  });
+}
+
+function fitWord() {
+  var target = hero.clientWidth * 0.98;
+  wordEl.style.fontSize = "100px";
+  var w = wordEl.scrollWidth;
+  if (!w) return;
+  var size = 100 * target / w;
+  var cap = hero.clientHeight * 0.325;
+  wordEl.style.fontSize = Math.min(size, cap) + "px";
+}
+
+function render(i, dir) {
+  var d = DRINKS[i];
+  current = i;
+  hero.style.setProperty("--bg", d.bg);
+  hero.style.setProperty("--bg2", d.bg2);
+  hero.style.setProperty("--bg3", d.bg3);
+  hero.style.setProperty("--accent", d.accent);
+  hero.style.setProperty("--accent-deep", d.deep);
+  hero.style.setProperty("--ink", d.ink);
+  hero.style.setProperty("--btn-bg", d.btnBg);
+  hero.style.setProperty("--btn-fg", d.btnFg);
+  hero.style.setProperty("--dir", dir || 1);
+  hero.classList.toggle("dark", d.dark);
+  if (!header.classList.contains("scrolled")) {
+    header.style.setProperty("--ink", d.ink);
+    header.style.setProperty("--btn-bg", d.btnBg);
+    header.style.setProperty("--btn-fg", d.btnFg);
+  }
+  wordEl.innerHTML = d.word.split("").map(function (ch, j) {
+    return '<span class="wl"><i style="--i:' + j + '">' + ch + "</i></span>";
+  }).join("");
+  fitWord();
+  glassImg.src = d.img;
+  glassImg.alt = "Tall glass of " + d.plain + " with a splash erupting above the rim";
+  infoEl.innerHTML =
+    '<p class="collection" style="--d:0">' + d.collection + "</p>" +
+    '<h1 class="drink-name" style="--d:1">' + d.name + "</h1>" +
+    '<p class="tagline" style="--d:2">' + d.tagline + "</p>" +
+    '<p class="drink-desc" style="--d:3">' + d.desc + "</p>" +
+    '<div class="tags" style="--d:4">' + d.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("") + "</div>" +
+    '<button type="button" class="btn-drink" id="exploreDrinkBtn" style="--d:5">Explore Drink</button>';
+  document.getElementById("exploreDrinkBtn").addEventListener("click", function () {
+    var card = document.getElementById("card-" + current);
+    if (!card) return;
+    card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+  });
+  counterNow.textContent = ("0" + (i + 1)).slice(-2);
+  progressFill.style.width = ((i + 1) / DRINKS.length * 100) + "%";
+  document.getElementById("toggleMatcha").classList.toggle("active", d.group === "matcha");
+  document.getElementById("toggleCoffee").classList.toggle("active", d.group === "coffee");
+  Array.prototype.forEach.call(railEl.children, function (b, j) {
+    b.classList.toggle("active", j === i);
+  });
+  renderOrbs();
+  hero.classList.remove("enter"); void hero.offsetWidth; hero.classList.add("enter");
+}
+
+/* liquid wash transition */
+function animateWash(next, dir, swap) {
+  var W = hero.clientWidth, H = hero.clientHeight;
+  wash.setAttribute("viewBox", "0 0 " + W + " " + H);
+  washCircle.setAttribute("fill", DRINKS[next].wash);
+  wash.classList.add("on");
+  var cx0 = W * 0.5, cy0 = H * 0.52;
+  var maxR = Math.sqrt(W * W + H * H) * 0.72;
+  var exitX = dir >= 0 ? -W * 0.15 : W * 1.15, exitY = -H * 0.2;
+  var t0 = null, swapped = false;
+  var D1 = 620, D2 = 780;
+  function easeIn(t) { return t * t * (3 - 2 * t); }
+  function frame(ts) {
+    if (!t0) t0 = ts;
+    var t = ts - t0, cx, cy, r;
+    if (t < D1) {
+      var p = easeIn(t / D1);
+      cx = cx0; cy = cy0; r = maxR * p;
+    } else {
+      if (!swapped) { swapped = true; swap(); }
+      var q = Math.min(1, (t - D1) / D2);
+      var e = 1 - Math.pow(1 - q, 3);
+      cx = cx0 + (exitX - cx0) * e;
+      cy = cy0 + (exitY - cy0) * e;
+      r = maxR * (1 - e * 0.98);
+      if (q >= 1) {
+        wash.classList.remove("on");
+        washCircle.setAttribute("r", 0);
+        animating = false;
+        return;
+      }
+    }
+    washCircle.setAttribute("cx", cx); washCircle.setAttribute("cy", cy); washCircle.setAttribute("r", r);
+    var offs = [[-0.32, -0.28], [0.3, 0.3], [0.12, -0.42]];
+    swirls.forEach(function (s, k) {
+      s.setAttribute("cx", cx + offs[k][0] * r);
+      s.setAttribute("cy", cy + offs[k][1] * r);
+      s.setAttribute("rx", r * 0.5); s.setAttribute("ry", r * 0.22);
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function goTo(i, dir) {
+  i = (i + DRINKS.length) % DRINKS.length;
+  if (i === current || animating) return;
+  dir = dir || (i > current ? 1 : -1);
+  if (reduced) { render(i, dir); return; }
+  animating = true;
+  animateWash(i, dir, function () { render(i, dir); });
+}
+function step(dir) { goTo(current + dir, dir); }
+
+document.getElementById("nextBtn").addEventListener("click", function () { step(1); });
+document.getElementById("prevBtn").addEventListener("click", function () { step(-1); });
+document.getElementById("toggleMatcha").addEventListener("click", function () { goTo(0, -1); });
+document.getElementById("toggleCoffee").addEventListener("click", function () { goTo(4, 1); });
+document.getElementById("exploreMenuBtn").addEventListener("click", function () {
+  document.getElementById("menu").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+});
+
+/* drag / swipe */
+var dragX = null, dragY = null;
+hero.addEventListener("pointerdown", function (e) {
+  if (e.target.closest("button, a")) return;
+  dragX = e.clientX; dragY = e.clientY;
+});
+hero.addEventListener("pointerup", function (e) {
+  if (dragX === null) return;
+  var dx = e.clientX - dragX, dy = e.clientY - dragY;
+  dragX = null;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
+});
+hero.addEventListener("pointercancel", function () { dragX = null; });
+
+/* mouse parallax */
+var parallax = document.getElementById("glassParallax");
+if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+  hero.addEventListener("mousemove", function (e) {
+    var nx = e.clientX / hero.clientWidth - 0.5;
+    var ny = e.clientY / hero.clientHeight - 0.5;
+    parallax.style.transform = "translate(" + (nx * -18) + "px," + (ny * -12) + "px)";
+    wordEl.style.marginLeft = (nx * 22) + "px";
+    Array.prototype.forEach.call(orbsEl.children, function (o) {
+      var depth = parseFloat(o.dataset.depth || 8);
+      o.style.translate = (nx * depth * 2) + "px " + (ny * depth * 1.4) + "px";
+    });
+  });
+}
+
+/* header state */
+function onScroll() {
+  var scrolled = window.scrollY > hero.clientHeight - 90;
+  header.classList.toggle("scrolled", scrolled);
+  if (!scrolled) {
+    var d = DRINKS[current];
+    header.style.setProperty("--ink", d.ink);
+    header.style.setProperty("--btn-bg", d.btnBg);
+    header.style.setProperty("--btn-fg", d.btnFg);
+  }
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+
+/* reveal on scroll */
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+window.addEventListener("resize", fitWord);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWord);
+
+
+/* ---------- gallery marquee ---------- */
+var galleryTrack = document.getElementById("galleryTrack");
+function galleryCard(d, i, clone) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "g-card";
+  b.style.background = d.card;
+  if (clone) { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
+  b.setAttribute("aria-label", "Show " + d.plain + " at the top");
+  b.innerHTML = '<img src="' + d.img + '" alt="" loading="lazy" /><h3>' + d.plain + "</h3><p>" + d.collection + "</p>";
+  b.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    setTimeout(function () { goTo(i, i > current ? 1 : -1); }, reduced ? 0 : 450);
+  });
+  return b;
+}
+DRINKS.forEach(function (d, i) { galleryTrack.appendChild(galleryCard(d, i, false)); });
+DRINKS.forEach(function (d, i) { galleryTrack.appendChild(galleryCard(d, i, true)); });
+
+/* ---------- find your pour quiz ---------- */
+var quizAnswers = {};
+var QUIZ_SCORES = {
+  mood:   { fresh: [3,0,2,0,1,0,0,0], cozy: [0,1,1,0,0,3,2,1], bold: [1,0,0,0,2,0,0,3], fruity: [0,3,0,3,0,0,0,0] },
+  sweet:  { barely: [2,0,0,0,2,0,0,1], balanced: [1,1,2,1,1,0,2,0], dessert: [0,1,0,0,0,3,2,2] },
+  base:   { matcha: [4,4,4,4,0,0,0,0], coffee: [0,0,0,0,4,4,4,4], surprise: [0,0,0,0,0,0,0,0] }
+};
+var quizResult = document.getElementById("quizResult");
+var quizEmptyHTML = quizResult.innerHTML;
+function quizShow() {
+  if (!quizAnswers.mood || !quizAnswers.sweet || !quizAnswers.base) {
+    quizResult.innerHTML = quizEmptyHTML;
+    quizResult.classList.remove("pop");
+    return;
+  }
+  var scores = [0,0,0,0,0,0,0,0];
+  ["mood", "sweet", "base"].forEach(function (q) {
+    var pts = QUIZ_SCORES[q][quizAnswers[q]];
+    scores = scores.map(function (v, i) { return v + pts[i]; });
+  });
+  var best = 0;
+  scores.forEach(function (v, i) { if (v > scores[best]) best = i; });
+  var d = DRINKS[best];
+  quizResult.style.background = d.card;
+  quizResult.innerHTML =
+    '<p class="collection">Your pour is</p>' +
+    '<img src="' + d.img + '" alt="Tall glass of ' + d.plain + '" />' +
+    "<h3>" + d.plain + "</h3>" +
+    "<p>" + d.tagline + " " + d.desc + "</p>" +
+    '<button type="button" class="btn-drink" id="quizGoBtn">See it up close</button>';
+  quizResult.classList.remove("pop"); void quizResult.offsetWidth; quizResult.classList.add("pop");
+  document.getElementById("quizGoBtn").addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    setTimeout(function () { goTo(best, best > current ? 1 : -1); }, reduced ? 0 : 450);
+  });
+}
+document.querySelectorAll(".quiz-q").forEach(function (qEl) {
+  var q = qEl.dataset.q;
+  qEl.querySelectorAll(".pill").forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      qEl.querySelectorAll(".pill").forEach(function (x) { x.classList.remove("active"); });
+      pill.classList.add("active");
+      quizAnswers[q] = pill.dataset.val;
+      quizShow();
+    });
+  });
+});
+document.getElementById("quizReset").addEventListener("click", function () {
+  quizAnswers = {};
+  document.querySelectorAll(".quiz-q .pill.active").forEach(function (x) { x.classList.remove("active"); });
+  quizResult.style.background = "";
+  quizShow();
+});
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll(".faq-item").forEach(function (item) {
+  var btn = item.querySelector(".faq-q");
+  var panel = item.querySelector(".faq-a");
+  btn.addEventListener("click", function () {
+    var wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach(function (other) {
+      other.classList.remove("open");
+      other.querySelector(".faq-a").style.maxHeight = "0px";
+      other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+    });
+    if (!wasOpen) {
+      item.classList.add("open");
+      panel.style.maxHeight = panel.scrollHeight + "px";
+      btn.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
+/* ---------- CTA + newsletter (front-end demo only) ---------- */
+document.getElementById("ctaMenuBtn").addEventListener("click", function () {
+  document.getElementById("menu").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+});
+document.getElementById("newsletterForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var input = document.getElementById("newsletterEmail");
+  var msg = document.getElementById("newsletterMsg");
+  var val = input.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+    msg.textContent = "Please enter a valid email address.";
+    msg.style.color = "#a30330";
+    input.focus();
+    return;
+  }
+  msg.style.color = "";
+  msg.textContent = "You're in — welcome to the club. (Demo signup: nothing was stored or sent.)";
+  input.value = "";
+});
+document.getElementById("backTopBtn").addEventListener("click", function () {
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+});
+
+render(0, 1);
+onScroll();
+</script>
+</body>
+</html>
