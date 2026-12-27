@@ -625,6 +625,85 @@
     .hint { display: none; }
   }
 
+
+  /* ===== features: order, prices, visit, reserve, insta, theme ===== */
+  .btn-row { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; }
+  .btn-wa { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.5rem;
+    background: #1faa55; color: #fff; padding: .95rem 1.7rem; border-radius: 999px;
+    font-weight: 700; font-size: 1rem; text-decoration: none; transition: transform .25s, box-shadow .25s;
+    box-shadow: 0 14px 28px rgba(31,170,85,.3); }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 20px 34px rgba(31,170,85,.38); }
+  .btn-wa svg { width: 20px; height: 20px; flex: 0 0 auto; }
+  .hero.enter .drink-info .btn-wa { animation: riseIn .8s cubic-bezier(.2,.9,.25,1) both; animation-delay: .66s; }
+  .card .price-row { display: flex; align-items: center; gap: .6rem; margin-top: .9rem; flex-wrap: wrap; }
+  .card .price { font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; }
+  .card .badge { background: #20180f; color: #fdfcf8; font-size: .68rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; padding: .32rem .65rem; border-radius: 999px; }
+  .card .card-actions { display: flex; gap: .55rem; margin-top: 1.2rem; flex-wrap: wrap; }
+  .card .btn-order { display: inline-flex; align-items: center; gap: .4rem; background: #1faa55; color: #fff;
+    padding: .72rem 1.3rem; border-radius: 999px; font-weight: 700; font-size: .92rem; text-decoration: none;
+    transition: transform .25s, background .25s; }
+  .card .btn-order:hover { background: #178a44; transform: translateY(-2px); }
+  .card .btn-order svg { width: 16px; height: 16px; }
+  .card .card-actions .btn-explore { margin-top: 0; }
+  .menu-note { margin-top: 1.4rem; font-size: .85rem; opacity: .6; font-weight: 500; }
+  .menu-filters { display: flex; gap: .6rem; margin-top: 2.2rem; flex-wrap: wrap; }
+  .menu-filters button { border: 2px solid #20180f; background: transparent; color: #20180f;
+    padding: .6rem 1.4rem; border-radius: 999px; font-weight: 700; font-size: .95rem; cursor: pointer;
+    transition: background .25s, color .25s, transform .25s; }
+  .menu-filters button:hover { transform: translateY(-2px); }
+  .menu-filters button.active { background: #20180f; color: #fdfcf8; }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.2rem,3vw,2.5rem);
+    margin-top: clamp(2.2rem,5vw,3.5rem); align-items: stretch; }
+  .visit-card { background: #fdfcf8; border-radius: 28px; padding: clamp(1.5rem,3vw,2.4rem); color: #20180f; }
+  .visit-card h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; }
+  .visit-card p { margin-top: .7rem; line-height: 1.6; opacity: .82; }
+  .open-status { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem;
+    font-weight: 700; font-size: .95rem; background: #eef4d2; padding: .55rem 1rem; border-radius: 999px; }
+  .open-status i { width: 10px; height: 10px; border-radius: 50%; background: #1faa55; flex: 0 0 auto;
+    box-shadow: 0 0 0 0 rgba(31,170,85,.5); animation: pulseDot 1.8s infinite; }
+  .open-status.closed i { background: #c0392b; animation: none; }
+  @keyframes pulseDot { 70% { box-shadow: 0 0 0 9px rgba(31,170,85,0); } 100% { box-shadow: 0 0 0 0 rgba(31,170,85,0); } }
+  .hours-list { margin-top: 1.1rem; display: grid; gap: .4rem; font-size: .95rem; }
+  .hours-list div { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .4rem;
+    border-bottom: 1px solid rgba(32,24,15,.1); }
+  .visit-map { border-radius: 28px; overflow: hidden; min-height: 340px; background: #e8e2d4; }
+  .visit-map iframe { width: 100%; height: 100%; min-height: 340px; border: 0; display: block; }
+  .reserve-form { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1.4rem; }
+  .reserve-form label { display: grid; gap: .4rem; font-size: .85rem; font-weight: 700; letter-spacing: .02em; }
+  .reserve-form input, .reserve-form select { padding: .85rem 1rem; border-radius: 16px;
+    border: 2px solid rgba(32,24,15,.15); background: #fff; font: inherit; font-size: 1rem; color: #20180f; width: 100%; }
+  .reserve-form .full { grid-column: 1 / -1; }
+  .reserve-form button { grid-column: 1 / -1; background: #1faa55; color: #fff; border: 0; cursor: pointer;
+    padding: 1rem; border-radius: 999px; font-weight: 700; font-size: 1rem; transition: transform .25s, background .25s; }
+  .reserve-form button:hover { background: #178a44; transform: translateY(-2px); }
+  .insta-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: clamp(.7rem,1.6vw,1.2rem);
+    margin-top: clamp(2.2rem,5vw,3.5rem); }
+  .insta-tile { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 1; display: block; }
+  .insta-tile img { width: 100%; height: 100%; object-fit: contain; padding: 8%;
+    transition: transform .55s cubic-bezier(.18,1.2,.3,1); }
+  .insta-tile:hover img { transform: scale(1.1) rotate(-2deg); }
+  .insta-tile span { position: absolute; left: .8rem; bottom: .8rem; background: rgba(32,24,15,.82); color: #fdfcf8;
+    font-size: .75rem; font-weight: 700; padding: .35rem .7rem; border-radius: 999px; }
+  .theme-btn { display: inline-flex; align-items: center; gap: .45rem; border: 2px solid currentColor;
+    background: transparent; color: inherit; padding: .5rem 1rem; border-radius: 999px;
+    font-weight: 700; font-size: .85rem; cursor: pointer; transition: transform .25s; }
+  .theme-btn:hover { transform: translateY(-2px); }
+  body { transition: background .6s ease; }
+  section, footer { transition: background .6s ease, color .6s ease; }
+  body.coffee-theme .menu, body.coffee-theme .story, body.coffee-theme .gallery,
+  body.coffee-theme .insta-sec { background: #f3e7d7; }
+  body.coffee-theme .ritual, body.coffee-theme .quiz { background: #e9d5bd; }
+  body.coffee-theme .ingredients, body.coffee-theme .faq { background: #f7ecdc; }
+  body.coffee-theme .pour-word, body.coffee-theme .story .kicker,
+  body.coffee-theme .kicker { color: #9a6a35; }
+  body.coffee-theme .cta { background: #3a2413; }
+  @media (max-width: 768px) {
+    .visit-grid { grid-template-columns: 1fr; }
+    .insta-grid { grid-template-columns: repeat(2,1fr); }
+    .reserve-form { grid-template-columns: 1fr; }
+    .btn-row .btn-wa, .btn-row .btn-drink { margin-top: 1rem; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -644,6 +723,7 @@
     <a href="#ritual">The Ritual</a>
     <a href="#gallery">Gallery</a>
     <a href="#faq">FAQ</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">☕ Coffee theme</button>
     <button class="btn-menu" id="exploreMenuBtn" type="button">Explore Menu</button>
   </nav>
   <button class="burger" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -722,6 +802,11 @@
   <section class="menu" id="menu">
     <div class="pour-word" aria-hidden="true">VELVET<span>.</span></div>
 
+    <div class="menu-filters" role="tablist" aria-label="Menu filter">
+      <button type="button" class="active" data-filter="all">All pours</button>
+      <button type="button" data-filter="matcha">Matcha</button>
+      <button type="button" data-filter="coffee">Coffee</button>
+    </div>
     <div class="menu-head" id="matcha-menu">
       <h2>MATCHA</h2>
       <p>Ceremonial-style green, poured over milk and ice</p>
@@ -733,6 +818,7 @@
       <p>Espresso pulled short, poured over cold milk</p>
     </div>
     <div class="cards" id="coffeeCards"></div>
+    <p class="menu-note">Sample menu &amp; prices for this showcase — a real café menu would carry its own items and prices.</p>
   </section>
 
   <!-- ================= STORY ================= -->
@@ -857,6 +943,62 @@
     </div>
   </section>
 
+
+  <!-- ================= VISIT + RESERVE ================= -->
+  <section class="visit-sec" id="visit-us" style="padding: clamp(4rem,9vw,7rem) clamp(1.1rem,3.5vw,3rem); background:#eef4d2;">
+    <div class="reveal">
+      <p class="kicker">Visit Us</p>
+      <h2 class="big-title">FIND THE<br /><em>POUR</em></h2>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-card reveal">
+        <h3>Velvet Pour — Matcha &amp; Coffee Club</h3>
+        <p>Demo location for this showcase. A real café would show its own address here, with one tap to directions.</p>
+        <span class="open-status" id="openStatus"><i></i><span>Checking hours…</span></span>
+        <div class="hours-list">
+          <div><span>Monday – Friday</span><b>9:00 AM – 11:00 PM</b></div>
+          <div><span>Saturday</span><b>10:00 AM – 12:00 AM</b></div>
+          <div><span>Sunday</span><b>10:00 AM – 11:00 PM</b></div>
+        </div>
+        <p style="margin-top:1.2rem;"><a class="btn-order" style="display:inline-flex;align-items:center;gap:.4rem;background:#20180f;color:#fdfcf8;padding:.8rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=coffee+shop">Get directions</a></p>
+      </div>
+      <div class="visit-map reveal" style="--rd:1">
+        <iframe title="Map (demo location)" loading="lazy" src="https://maps.google.com/maps?q=Dubai%20Marina&amp;z=13&amp;output=embed"></iframe>
+      </div>
+    </div>
+
+    <div class="visit-card reveal" style="margin-top:clamp(1.2rem,3vw,2.5rem);">
+      <h3>Reserve a table</h3>
+      <p>Pick a time and we will confirm on WhatsApp. Demo form — it opens WhatsApp with your details ready to send.</p>
+      <form class="reserve-form" id="reserveForm">
+        <label>Your name<input type="text" id="resName" placeholder="e.g. Ahmed" autocomplete="name" required /></label>
+        <label>Guests
+          <select id="resGuests"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6+ guests</option></select>
+        </label>
+        <label>Date<input type="date" id="resDate" required /></label>
+        <label>Time<input type="time" id="resTime" value="19:00" required /></label>
+        <label class="full">Favourite pour
+          <select id="resDrink">
+            <option>Classic Matcha</option><option>Strawberry Matcha</option><option>Coconut Matcha</option>
+            <option>Mango Matcha</option><option>Iced Latte</option><option>Caramel Latte</option>
+            <option>Spanish Latte</option><option>Dark Mocha</option><option>Surprise me</option>
+          </select>
+        </label>
+        <button type="submit">Reserve on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= INSTAGRAM ================= -->
+  <section class="insta-sec" id="instagram" style="padding: clamp(4rem,9vw,7rem) clamp(1.1rem,3.5vw,3rem); background:#fdfcf8;">
+    <div class="reveal">
+      <p class="kicker">Instagram</p>
+      <h2 class="big-title">FOLLOW<br /><em>THE POUR</em></h2>
+      <p style="margin-top:1rem;opacity:.75;font-weight:500;">Demo feed tiles — a real café's latest Instagram posts would appear here automatically.</p>
+    </div>
+    <div class="insta-grid reveal" id="instaGrid"></div>
+  </section>
+
   <!-- ================= FAQ ================= -->
   <section class="faq" id="faq">
     <div class="reveal">
@@ -886,7 +1028,7 @@
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false">How does ordering work here?<span class="faq-icon" aria-hidden="true">+</span></button>
-        <div class="faq-a"><p>This page is a showcase of the Velvet Pour menu and the drinks themselves — there is no checkout or ordering on the site. Use it to explore the eight pours, find your favourite, and see exactly what goes into every glass.</p></div>
+        <div class="faq-a"><p>Tap Order on WhatsApp on any drink and a ready message opens in WhatsApp — no app, no account, no checkout. You can also reserve a table above and get confirmation the same way.</p></div>
       </div>
     </div>
   </section>
@@ -948,50 +1090,51 @@
 </main>
 
 <script>
+var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>';
 var DRINKS = [
-  { name: "Classic <br>Matcha", plain: "Classic Matcha", word: "MATCHA", collection: "Matcha collection", group: "matcha",
+  { name: "Classic <br>Matcha", plain: "Classic Matcha", price: "$6.50", badge: "Bestseller", word: "MATCHA", collection: "Matcha collection", group: "matcha",
     tagline: "Green never tasted this good.",
     desc: "Stone-ground matcha whisked smooth and poured over cold milk and ice. Grassy, creamy, quietly sweet.",
     tags: ["Matcha powder", "Tea leaves", "Milk", "Ice"], img: "assets/img-1-902e6edce0.webp",
     bg: "#e6efc8", bg2: "#f7f9e4", bg3: "#d7e6ae", accent: "#6b8f3a", deep: "#3f6212", ink: "#1c2a12",
     btnBg: "#2c4a12", btnFg: "#f4f7e8", wash: "#69a832", card: "#eef4d2", dark: false },
-  { name: "Strawberry <br>Matcha", plain: "Strawberry Matcha", word: "BERRY", collection: "Matcha collection", group: "matcha",
+  { name: "Strawberry <br>Matcha", plain: "Strawberry Matcha", price: "$7.50", badge: "", word: "BERRY", collection: "Matcha collection", group: "matcha",
     tagline: "Sweet meets earthy.",
     desc: "Fresh strawberry purée under a layer of milk, finished with a bright matcha pour.",
     tags: ["Strawberries", "Strawberry purée", "Milk", "Matcha"], img: "assets/img-3-0e3167884b.webp",
     bg: "#fbd3e4", bg2: "#fdeaf2", bg3: "#f6b8d2", accent: "#d9043d", deep: "#8f0229", ink: "#4a0a1e",
     btnBg: "#a30330", btnFg: "#fff0f5", wash: "#e0114f", card: "#fde3ee", dark: false },
-  { name: "Coconut <br>Matcha", plain: "Coconut Matcha", word: "COCONUT", collection: "Matcha collection", group: "matcha",
+  { name: "Coconut <br>Matcha", plain: "Coconut Matcha", price: "$7.00", badge: "", word: "COCONUT", collection: "Matcha collection", group: "matcha",
     tagline: "A little tropical escape.",
     desc: "Creamy coconut milk and matcha, marbled over ice for a soft, nutty finish.",
     tags: ["Coconut milk", "Coconut pieces", "Matcha", "Ice"], img: "assets/img-4-c538052d27.webp",
     bg: "#f3ecd2", bg2: "#fbf6e2", bg3: "#e9ddb4", accent: "#7a9a2e", deep: "#4d6414", ink: "#2e3312",
     btnBg: "#445c14", btnFg: "#f7f9e8", wash: "#93b83a", card: "#f7f0dc", dark: false },
-  { name: "Mango <br>Matcha", plain: "Mango Matcha", word: "MANGO", collection: "Matcha collection", group: "matcha",
+  { name: "Mango <br>Matcha", plain: "Mango Matcha", price: "$7.50", badge: "New", word: "MANGO", collection: "Matcha collection", group: "matcha",
     tagline: "Sip the sunshine.",
     desc: "Golden mango purée, cold milk and matcha stacked in three sunny layers.",
     tags: ["Mango cubes", "Mango purée", "Milk", "Matcha"], img: "assets/img-2-aab2662f82.webp",
     bg: "#fde3c2", bg2: "#fdf0dc", bg3: "#f9cf9c", accent: "#e06a00", deep: "#96450a", ink: "#451f00",
     btnBg: "#9a4a06", btnFg: "#fff6e8", wash: "#f59b00", card: "#fdeeda", dark: false },
-  { name: "Iced <br>Latte", plain: "Iced Latte", word: "COFFEE", collection: "Coffee collection", group: "coffee",
+  { name: "Iced <br>Latte", plain: "Iced Latte", price: "$5.50", badge: "", word: "COFFEE", collection: "Coffee collection", group: "coffee",
     tagline: "Pulled short, poured cold.",
     desc: "Espresso pulled short, poured over cold milk and ice. Clean, bold, quietly sweet.",
     tags: ["Espresso", "Milk", "Ice", "Coffee beans"], img: "assets/img-5-11692883ff.webp",
     bg: "#eee0cb", bg2: "#f8f0e0", bg3: "#e0cba6", accent: "#7a4a21", deep: "#4c2c10", ink: "#2b1a0c",
     btnBg: "#4c2c10", btnFg: "#f9f1e2", wash: "#8a5a2b", card: "#f3e8d5", dark: false },
-  { name: "Caramel <br>Latte", plain: "Caramel Latte", word: "CARAMEL", collection: "Coffee collection", group: "coffee",
+  { name: "Caramel <br>Latte", plain: "Caramel Latte", price: "$6.50", badge: "Bestseller", word: "CARAMEL", collection: "Coffee collection", group: "coffee",
     tagline: "A little more indulgence.",
     desc: "Espresso, milk and slow caramel ribboned through cold milk and ice.",
     tags: ["Caramel", "Espresso", "Milk", "Ice"], img: "assets/img-6-53a10f6423.webp",
     bg: "#f6dcb4", bg2: "#fcecd2", bg3: "#efc98c", accent: "#b96a12", deep: "#7a4206", ink: "#3a2005",
     btnBg: "#7a4206", btnFg: "#fff6e4", wash: "#d98a1f", card: "#fbe3ae", dark: false },
-  { name: "Spanish <br>Latte", plain: "Spanish Latte", word: "SPANISH", collection: "Coffee collection", group: "coffee",
+  { name: "Spanish <br>Latte", plain: "Spanish Latte", price: "$6.50", badge: "", word: "SPANISH", collection: "Coffee collection", group: "coffee",
     tagline: "Sweet, slow, golden.",
     desc: "Espresso softened with condensed milk over ice for a rich, rounded finish.",
     tags: ["Espresso", "Condensed milk", "Milk", "Ice"], img: "assets/img-7-536132b928.webp",
     bg: "#f0dec4", bg2: "#f9eeda", bg3: "#e2c69c", accent: "#8a5a2b", deep: "#5a3a16", ink: "#33200d",
     btnBg: "#5a3a16", btnFg: "#fbf2e0", wash: "#b07a3f", card: "#f5e7d0", dark: false },
-  { name: "Dark <br>Mocha", plain: "Dark Mocha", word: "MOCHA", collection: "Coffee collection", group: "coffee",
+  { name: "Dark <br>Mocha", plain: "Dark Mocha", price: "$7.00", badge: "", word: "MOCHA", collection: "Coffee collection", group: "coffee",
     tagline: "Give in to the dark side.",
     desc: "Dark chocolate sauce, espresso and milk. Deep cocoa from the first sip to the last.",
     tags: ["Dark chocolate", "Espresso", "Cocoa", "Milk"], img: "assets/img-8-2797e42979.webp",
@@ -1048,7 +1191,13 @@ function buildCards(containerId, group) {
       "<h3>" + d.plain + "</h3>" +
       '<p class="card-desc">' + d.desc + "</p>" +
       '<p class="card-ing">' + d.tags.join(" · ") + "</p>" +
-      '<button type="button" class="btn-explore">Explore</button>';
+      '<div class="price-row"><span class="price">' + d.price + "</span>" +
+      (d.badge ? '<span class="badge">' + d.badge + "</span>" : "") + "</div>" +
+      '<div class="card-actions">' +
+      '<a class="btn-order" target="_blank" rel="noopener" href="https://wa.me/923277377973?text=' +
+        encodeURIComponent("Hi Velvet Pour, I want to order a " + d.plain + " (" + d.price + ").") +
+        '">' + WA_ICON + "Order on WhatsApp</a>" +
+      '<button type="button" class="btn-explore">Explore</button></div>';
     card.querySelector(".btn-explore").addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
       setTimeout(function () { goTo(i, i > current ? 1 : -1); }, reduced ? 0 : 450);
@@ -1118,7 +1267,10 @@ function render(i, dir) {
     '<p class="tagline" style="--d:2">' + d.tagline + "</p>" +
     '<p class="drink-desc" style="--d:3">' + d.desc + "</p>" +
     '<div class="tags" style="--d:4">' + d.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("") + "</div>" +
-    '<button type="button" class="btn-drink" id="exploreDrinkBtn" style="--d:5">Explore Drink</button>';
+    '<div class="btn-row"><button type="button" class="btn-drink" id="exploreDrinkBtn" style="--d:5">Explore Drink</button>' +
+    '<a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/923277377973?text=' +
+      encodeURIComponent("Hi Velvet Pour, I want to order a " + d.plain + " (" + d.price + ").") +
+      '">' + WA_ICON + "Order " + d.price + "</a></div>";
   document.getElementById("exploreDrinkBtn").addEventListener("click", function () {
     var card = document.getElementById("card-" + current);
     if (!card) return;
@@ -1445,6 +1597,74 @@ if (window.matchMedia("(pointer: coarse)").matches) {
 
 render(0, 1);
 onScroll();
+
+/* ---------- menu filters ---------- */
+document.querySelectorAll(".menu-filters button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll(".menu-filters button").forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    var f = btn.dataset.filter;
+    document.getElementById("matcha-menu").style.display = (f === "coffee") ? "none" : "";
+    document.getElementById("matchaCards").style.display = (f === "coffee") ? "none" : "";
+    document.getElementById("coffee-menu").style.display = (f === "matcha") ? "none" : "";
+    document.getElementById("coffeeCards").style.display = (f === "matcha") ? "none" : "";
+  });
+});
+
+/* ---------- open / closed status (demo hours) ---------- */
+(function () {
+  var el = document.getElementById("openStatus");
+  if (!el) return;
+  var now = new Date(), day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+  var open = (day === 0 || day === 6) ? 600 : 540;
+  var close = (day === 6) ? 1440 : 1380;
+  var isOpen = mins >= open && mins < close;
+  function fmt(m) { var h = Math.floor(m / 60) % 24, mm = m % 60, ap = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12; return h + ":" + (mm < 10 ? "0" : "") + mm + " " + ap; }
+  el.classList.toggle("closed", !isOpen);
+  el.querySelector("span").textContent = isOpen
+    ? "Open now · closes " + fmt(close)
+    : "Closed · opens " + fmt(open) + (mins >= close ? " tomorrow" : " today");
+})();
+
+/* ---------- reservation -> WhatsApp ---------- */
+document.getElementById("reserveForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = document.getElementById("resName").value.trim() || "Guest";
+  var msg = "Hi Velvet Pour, I would like to reserve a table.\n" +
+    "Name: " + name + "\n" +
+    "Guests: " + document.getElementById("resGuests").value + "\n" +
+    "Date: " + document.getElementById("resDate").value + "\n" +
+    "Time: " + document.getElementById("resTime").value + "\n" +
+    "Favourite pour: " + document.getElementById("resDrink").value;
+  window.open("https://wa.me/923277377973?text=" + encodeURIComponent(msg), "_blank");
+});
+
+/* ---------- instagram demo tiles ---------- */
+(function () {
+  var grid = document.getElementById("instaGrid");
+  if (!grid) return;
+  DRINKS.forEach(function (d) {
+    var a = document.createElement("a");
+    a.className = "insta-tile";
+    a.href = "https://www.instagram.com/mrwebdevv/";
+    a.target = "_blank"; a.rel = "noopener";
+    a.style.background = d.card;
+    a.setAttribute("aria-label", d.plain + " on Instagram (demo tile)");
+    a.innerHTML = '<img src="' + d.img + '" alt="" loading="lazy" /><span>@velvetpour · ' + d.plain + "</span>";
+    grid.appendChild(a);
+  });
+})();
+
+/* ---------- whole-site matcha / coffee theme ---------- */
+document.getElementById("themeBtn").addEventListener("click", function () {
+  var coffee = document.body.classList.toggle("coffee-theme");
+  this.textContent = coffee ? "🍵 Matcha theme" : "☕ Coffee theme";
+  this.setAttribute("aria-pressed", coffee ? "true" : "false");
+  goTo(coffee ? 4 : 0, coffee ? 1 : -1);
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+});
+
 </script>
 </body>
 </html>
