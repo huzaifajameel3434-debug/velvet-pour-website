@@ -1029,7 +1029,7 @@
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false">How does ordering work here?<span class="faq-icon" aria-hidden="true">+</span></button>
-        <div class="faq-a"><p>Tap Order on WhatsApp on any drink and a ready message opens in WhatsApp — no app, no account, no checkout. You can also reserve a table above and get confirmation the same way.</p></div>
+        <div class="faq-a"><p>Pick your drink from the menu and order at the counter, or reserve a table above and we will have it ready when you arrive.</p></div>
       </div>
     </div>
   </section>
@@ -1195,9 +1195,6 @@ function buildCards(containerId, group) {
       '<div class="price-row"><span class="price">' + d.price + "</span>" +
       (d.badge ? '<span class="badge">' + d.badge + "</span>" : "") + "</div>" +
       '<div class="card-actions">' +
-      '<a class="btn-order" target="_blank" rel="noopener" href="https://wa.me/923277377973?text=' +
-        encodeURIComponent("Hi Velvet Pour, I want to order a " + d.plain + " (" + d.price + ").") +
-        '">' + WA_ICON + "Order on WhatsApp</a>" +
       '<button type="button" class="btn-explore">Explore</button></div>';
     card.querySelector(".btn-explore").addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
@@ -1269,9 +1266,7 @@ function render(i, dir) {
     '<p class="drink-desc" style="--d:3">' + d.desc + "</p>" +
     '<div class="tags" style="--d:4">' + d.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("") + "</div>" +
     '<div class="btn-row"><button type="button" class="btn-drink" id="exploreDrinkBtn" style="--d:5">Explore Drink</button>' +
-    '<a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/923277377973?text=' +
-      encodeURIComponent("Hi Velvet Pour, I want to order a " + d.plain + " (" + d.price + ").") +
-      '">' + WA_ICON + "Order " + d.price + "</a></div>";
+    "</div>";
   document.getElementById("exploreDrinkBtn").addEventListener("click", function () {
     var card = document.getElementById("card-" + current);
     if (!card) return;
